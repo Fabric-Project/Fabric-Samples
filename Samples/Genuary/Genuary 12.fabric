@@ -819,9 +819,7 @@
                               "type": "Float",
                               "base": {
                                 "kind": "Inlet",
-                                "connections": [
-                                  "7B901B93-C161-45AD-895E-3DDE24C0ACE0"
-                                ],
+                                "connections": [],
                                 "published": false,
                                 "id": "731CCE70-F594-4D58-AC3C-F98D0EC488D4",
                                 "name": "Shadow Bias",
@@ -2572,55 +2570,109 @@
                     {
                       "value": {
                         "id": "F3414DD6-A744-48F4-AADC-6B1227B4AD16",
-                        "nodeOffset": [
-                          -9.930360483705044,
-                          325.63868453020314
-                        ],
+                        "strategy": "Float",
                         "ports": [
                           {
-                            "name": "inputNumber",
+                            "name": "inputFrom",
                             "payload": {
-                              "type": "Float",
+                              "isProxyPort": false,
                               "base": {
-                                "kind": "Inlet",
-                                "published": false,
                                 "parameter": {
+                                  "type": "float",
                                   "base": {
-                                    "value": 0.10624504,
-                                    "label": "Number",
+                                    "defaultValue": 0,
+                                    "id": "596C6491-6676-4B24-8E71-A73CEC5678F3",
+                                    "description": "Start value",
                                     "max": 1,
-                                    "description": "",
-                                    "id": "42241696-4C0D-485B-9511-AB440EED91D0",
-                                    "min": 0,
+                                    "value": 0,
                                     "controlType": "inputfield",
-                                    "defaultValue": 0
-                                  },
-                                  "type": "float"
+                                    "label": "From",
+                                    "min": 0
+                                  }
                                 },
-                                "connections": [
-                                  "A4A3B8C6-BA08-49E5-80F5-181A9001C7E9"
-                                ],
-                                "name": "Number",
-                                "id": "42241696-4C0D-485B-9511-AB440EED91D0"
+                                "kind": "Inlet",
+                                "portDescription": "Start value",
+                                "id": "596C6491-6676-4B24-8E71-A73CEC5678F3",
+                                "name": "From",
+                                "published": false,
+                                "connections": []
                               },
+                              "type": "Float",
                               "isParameterPort": true
                             }
                           },
                           {
-                            "name": "inputParam",
+                            "name": "inputTo",
+                            "payload": {
+                              "base": {
+                                "id": "B188EA6F-897D-4652-8473-E3B754C37B16",
+                                "published": false,
+                                "kind": "Inlet",
+                                "parameter": {
+                                  "base": {
+                                    "description": "End value",
+                                    "value": 1,
+                                    "id": "B188EA6F-897D-4652-8473-E3B754C37B16",
+                                    "defaultValue": 0,
+                                    "max": 1,
+                                    "min": 0,
+                                    "label": "To",
+                                    "controlType": "inputfield"
+                                  },
+                                  "type": "float"
+                                },
+                                "name": "To",
+                                "portDescription": "End value",
+                                "connections": []
+                              },
+                              "isProxyPort": false,
+                              "isParameterPort": true,
+                              "type": "Float"
+                            }
+                          },
+                          {
+                            "name": "inputProgress",
+                            "payload": {
+                              "isProxyPort": false,
+                              "base": {
+                                "name": "Progress",
+                                "kind": "Inlet",
+                                "published": false,
+                                "parameter": {
+                                  "type": "float",
+                                  "base": {
+                                    "min": 0,
+                                    "value": 0.10624504,
+                                    "description": "Manual interpolation progress",
+                                    "defaultValue": 0,
+                                    "id": "42241696-4C0D-485B-9511-AB440EED91D0",
+                                    "max": 1,
+                                    "label": "Progress",
+                                    "controlType": "inputfield"
+                                  }
+                                },
+                                "id": "42241696-4C0D-485B-9511-AB440EED91D0",
+                                "portDescription": "Manual interpolation progress",
+                                "connections": [
+                                  "A4A3B8C6-BA08-49E5-80F5-181A9001C7E9"
+                                ]
+                              },
+                              "isParameterPort": true,
+                              "type": "Float"
+                            }
+                          },
+                          {
+                            "name": "inputEasing",
                             "payload": {
                               "base": {
                                 "kind": "Inlet",
-                                "id": "13D19EE2-06A9-41E9-8E8A-4D4DA694E471",
                                 "published": false,
-                                "connections": [],
+                                "name": "Easing",
+                                "portDescription": "Easing curve",
+                                "id": "13D19EE2-06A9-41E9-8E8A-4D4DA694E471",
                                 "parameter": {
                                   "type": "string",
                                   "base": {
-                                    "defaultValue": "Linear",
-                                    "controlType": "dropdown",
-                                    "value": "Smootherstep",
-                                    "label": "Easing",
                                     "options": [
                                       "Linear",
                                       "Smoothstep",
@@ -2656,35 +2708,46 @@
                                       "Out Bounce",
                                       "Bounce"
                                     ],
-                                    "description": "",
+                                    "controlType": "dropdown",
+                                    "defaultValue": "Linear",
+                                    "label": "Easing",
+                                    "description": "Easing curve",
+                                    "value": "Smootherstep",
                                     "id": "13D19EE2-06A9-41E9-8E8A-4D4DA694E471"
                                   }
                                 },
-                                "name": "Easing"
+                                "connections": []
                               },
-                              "isParameterPort": true,
-                              "type": "String"
+                              "isProxyPort": false,
+                              "type": "String",
+                              "isParameterPort": true
                             }
                           },
                           {
-                            "name": "outputNumber",
+                            "name": "outputValue",
                             "payload": {
+                              "isProxyPort": false,
+                              "type": "Float",
                               "isParameterPort": false,
                               "base": {
-                                "name": "Number",
+                                "name": "Value",
                                 "published": false,
                                 "id": "DA5248B5-A7AD-4533-B090-34F1101B67D9",
+                                "kind": "Outlet",
+                                "portDescription": "Interpolated value",
                                 "connections": [
                                   "3DA2B40A-5746-4A83-A7F0-E69798106E17"
-                                ],
-                                "kind": "Outlet"
-                              },
-                              "type": "Float"
+                                ]
+                              }
                             }
                           }
+                        ],
+                        "nodeOffset": [
+                          -9.930360483705044,
+                          325.63868453020314
                         ]
                       },
-                      "type": "NumberEaseNode"
+                      "type": "EasingNode"
                     },
                     {
                       "value": {
@@ -3623,61 +3686,6 @@
                     },
                     {
                       "value": {
-                        "ports": [
-                          {
-                            "payload": {
-                              "isParameterPort": true,
-                              "type": "Float",
-                              "base": {
-                                "published": false,
-                                "id": "D9B28213-1EAB-4ADB-ACA7-427E91284AF3",
-                                "name": "Number",
-                                "connections": [],
-                                "parameter": {
-                                  "base": {
-                                    "description": "",
-                                    "id": "D9B28213-1EAB-4ADB-ACA7-427E91284AF3",
-                                    "controlType": "inputfield",
-                                    "value": 0.001,
-                                    "max": 1,
-                                    "label": "Number",
-                                    "min": 0,
-                                    "defaultValue": 0
-                                  },
-                                  "type": "float"
-                                },
-                                "kind": "Inlet"
-                              }
-                            },
-                            "name": "inputNumber"
-                          },
-                          {
-                            "payload": {
-                              "isParameterPort": false,
-                              "base": {
-                                "kind": "Outlet",
-                                "name": "Number",
-                                "id": "7B901B93-C161-45AD-895E-3DDE24C0ACE0",
-                                "published": false,
-                                "connections": [
-                                  "731CCE70-F594-4D58-AC3C-F98D0EC488D4"
-                                ]
-                              },
-                              "type": "Float"
-                            },
-                            "name": "outputNumber"
-                          }
-                        ],
-                        "nodeOffset": [
-                          522.498772576877,
-                          -53.24357171104384
-                        ],
-                        "id": "4D34EFD1-3F7F-4B89-B916-F4CF4CF9044F"
-                      },
-                      "type": "NumberNode"
-                    },
-                    {
-                      "value": {
                         "id": "86C54BED-2F51-49D2-8F58-F4A96F2CF4C0",
                         "nodeOffset": [
                           -1732.8271923403117,
@@ -4140,34 +4148,6 @@
                     },
                     {
                       "value": {
-                        "id": "753A62DE-90A2-425F-9F55-89B358CEAB9A",
-                        "nodeOffset": [
-                          -1181.3043292991952,
-                          -197.45041707208566
-                        ],
-                        "ports": [
-                          {
-                            "name": "outputTransform",
-                            "payload": {
-                              "isParameterPort": false,
-                              "base": {
-                                "kind": "Outlet",
-                                "connections": [
-                                  "C68DC86E-0247-4DBF-A8BD-EB7BF4DAC258"
-                                ],
-                                "id": "A5603E5B-652E-44A5-8C63-40EA07E1AEF1",
-                                "name": "Transform",
-                                "published": false
-                              },
-                              "type": "Transform"
-                            }
-                          }
-                        ]
-                      },
-                      "type": "IdentityTransformNode"
-                    },
-                    {
-                      "value": {
                         "nodeOffset": [
                           -979.3573833019682,
                           -133.476226480484
@@ -4183,9 +4163,7 @@
                                 "published": false,
                                 "name": "Transform",
                                 "kind": "Inlet",
-                                "connections": [
-                                  "A5603E5B-652E-44A5-8C63-40EA07E1AEF1"
-                                ],
+                                "connections": [],
                                 "id": "C68DC86E-0247-4DBF-A8BD-EB7BF4DAC258"
                               }
                             }
@@ -4794,10 +4772,6 @@
                     [
                       "3E3B7DB2-B867-4589-9CDD-1C3510C6567F"
                     ],
-                    "A5603E5B-652E-44A5-8C63-40EA07E1AEF1",
-                    [
-                      "C68DC86E-0247-4DBF-A8BD-EB7BF4DAC258"
-                    ],
                     "85702DC0-A366-4AC2-A9CB-0B5F779C9B21",
                     [
                       "359AB73C-F02B-4372-9BE7-F465711008DE",
@@ -4832,10 +4806,6 @@
                     "2D38D38B-54CE-4AE7-975F-C0B939013CF4",
                     [
                       "85702DC0-A366-4AC2-A9CB-0B5F779C9B21"
-                    ],
-                    "C68DC86E-0247-4DBF-A8BD-EB7BF4DAC258",
-                    [
-                      "A5603E5B-652E-44A5-8C63-40EA07E1AEF1"
                     ],
                     "681984B9-3606-4673-A368-8B33698E1CF8",
                     [
@@ -4914,10 +4884,6 @@
                     [
                       "8C4C770E-D4B6-4D3A-8129-F06BA91C76F1"
                     ],
-                    "731CCE70-F594-4D58-AC3C-F98D0EC488D4",
-                    [
-                      "7B901B93-C161-45AD-895E-3DDE24C0ACE0"
-                    ],
                     "D3DE7EE9-F8ED-4C7C-B0E8-D68F46319E6B",
                     [
                       "52C5616C-B2BF-48D8-805A-19328F8384F0"
@@ -4925,10 +4891,6 @@
                     "A4A3B8C6-BA08-49E5-80F5-181A9001C7E9",
                     [
                       "42241696-4C0D-485B-9511-AB440EED91D0"
-                    ],
-                    "7B901B93-C161-45AD-895E-3DDE24C0ACE0",
-                    [
-                      "731CCE70-F594-4D58-AC3C-F98D0EC488D4"
                     ],
                     "4EBF7023-8E0D-43FA-8808-77D02587CAEE",
                     [

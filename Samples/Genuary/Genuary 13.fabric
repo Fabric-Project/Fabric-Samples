@@ -4265,64 +4265,68 @@
       }
     },
     {
-      "type": "Vector2Distance",
+      "type": "DistanceNode",
       "value": {
         "nodeOffset": [
           -653.9508865926391,
           530.2060228942737
         ],
-        "id": "9838C04F-8E12-4006-8177-3B13A29F849C",
         "ports": [
           {
+            "name": "inputA",
             "payload": {
-              "base": {
-                "id": "99EA3896-161B-4D6F-B371-57DE6FCD1046",
-                "kind": "Inlet",
-                "parameter": {
-                  "type": "string",
-                  "base": {
-                    "description": "",
-                    "id": "99EA3896-161B-4D6F-B371-57DE6FCD1046",
-                    "defaultValue": "Eucledian",
-                    "controlType": "dropdown",
-                    "value": "Eucledian",
-                    "label": "Distance Metric",
-                    "options": [
-                      "Eucledian",
-                      "Manhattan",
-                      "Cosine"
-                    ]
-                  }
-                },
-                "published": false,
-                "name": "Distance Metric",
-                "connections": []
-              },
               "isParameterPort": true,
-              "type": "String"
-            },
-            "name": "inputMetricParam"
-          },
-          {
-            "payload": {
               "type": "Vector 2",
+              "isProxyPort": false,
               "base": {
-                "published": false,
-                "id": "D3EFD228-A1D3-4885-8C0D-5676462EFDF4",
-                "name": "Vector 2",
+                "name": "A",
                 "kind": "Inlet",
-                "connections": [
-                  "780E27B5-55E9-4FA8-9938-068E09E245A1"
-                ],
+                "published": false,
                 "parameter": {
-                  "type": "float2",
                   "base": {
-                    "controlType": "inputfield",
                     "value": [
                       0,
                       0
                     ],
+                    "defaultValue": [
+                      0,
+                      0
+                    ],
+                    "min": [
+                      0,
+                      0
+                    ],
                     "id": "D3EFD228-A1D3-4885-8C0D-5676462EFDF4",
+                    "description": "First value",
+                    "label": "A",
+                    "max": [
+                      1,
+                      1
+                    ],
+                    "controlType": "inputfield"
+                  },
+                  "type": "float2"
+                },
+                "portDescription": "First value",
+                "id": "D3EFD228-A1D3-4885-8C0D-5676462EFDF4",
+                "connections": [
+                  "780E27B5-55E9-4FA8-9938-068E09E245A1"
+                ]
+              }
+            }
+          },
+          {
+            "name": "inputB",
+            "payload": {
+              "base": {
+                "kind": "Inlet",
+                "published": false,
+                "id": "B7B412B1-CDCE-43DC-973B-CCBE81B53BAC",
+                "name": "B",
+                "portDescription": "Second value",
+                "parameter": {
+                  "type": "float2",
+                  "base": {
                     "min": [
                       0,
                       0
@@ -4331,75 +4335,80 @@
                       1,
                       1
                     ],
-                    "description": "",
-                    "label": "Vector 2",
-                    "defaultValue": [
-                      0,
-                      0
-                    ]
-                  }
-                }
-              },
-              "isParameterPort": true
-            },
-            "name": "inputVectorAParam"
-          },
-          {
-            "payload": {
-              "base": {
-                "name": "Vector 2",
-                "kind": "Inlet",
-                "published": false,
-                "connections": [
-                  "B3704EB1-A59C-448F-900F-BB5457D8C957"
-                ],
-                "id": "B7B412B1-CDCE-43DC-973B-CCBE81B53BAC",
-                "parameter": {
-                  "type": "float2",
-                  "base": {
-                    "value": [
-                      0,
-                      0
-                    ],
-                    "description": "",
-                    "label": "Vector 2",
-                    "controlType": "inputfield",
                     "id": "B7B412B1-CDCE-43DC-973B-CCBE81B53BAC",
                     "defaultValue": [
                       0,
                       0
                     ],
-                    "min": [
+                    "description": "Second value",
+                    "label": "B",
+                    "value": [
                       0,
                       0
                     ],
-                    "max": [
-                      1,
-                      1
-                    ]
+                    "controlType": "inputfield"
                   }
-                }
+                },
+                "connections": [
+                  "B3704EB1-A59C-448F-900F-BB5457D8C957"
+                ]
               },
               "isParameterPort": true,
-              "type": "Vector 2"
-            },
-            "name": "inputVectorBParam"
+              "type": "Vector 2",
+              "isProxyPort": false
+            }
           },
           {
+            "name": "inputMetric",
             "payload": {
               "base": {
-                "id": "FD3DA483-70F4-4EFF-BAB2-638BBBAF186D",
+                "id": "99EA3896-161B-4D6F-B371-57DE6FCD1046",
+                "parameter": {
+                  "type": "string",
+                  "base": {
+                    "value": "Euclidean",
+                    "label": "Distance Metric",
+                    "controlType": "dropdown",
+                    "description": "Distance calculation method",
+                    "options": [
+                      "Euclidean",
+                      "Manhattan",
+                      "Cosine"
+                    ],
+                    "defaultValue": "Euclidean",
+                    "id": "99EA3896-161B-4D6F-B371-57DE6FCD1046"
+                  }
+                },
+                "portDescription": "Distance calculation method",
+                "kind": "Inlet",
+                "name": "Distance Metric",
+                "published": false,
+                "connections": []
+              },
+              "type": "String",
+              "isProxyPort": false,
+              "isParameterPort": true
+            }
+          },
+          {
+            "name": "outputDistance",
+            "payload": {
+              "isProxyPort": false,
+              "base": {
+                "kind": "Outlet",
                 "name": "Distance",
                 "published": false,
-                "connections": [],
-                "kind": "Outlet"
+                "portDescription": "Calculated distance",
+                "id": "FD3DA483-70F4-4EFF-BAB2-638BBBAF186D",
+                "connections": []
               },
               "isParameterPort": false,
               "type": "Float"
-            },
-            "name": "outputDistancePort"
+            }
           }
-        ]
+        ],
+        "strategy": "Vector 2",
+        "id": "9838C04F-8E12-4006-8177-3B13A29F849C"
       }
     },
     {
@@ -4777,32 +4786,6 @@
             "name": "outputPort"
           }
         ]
-      }
-    },
-    {
-      "type": "IdentityTransformNode",
-      "value": {
-        "nodeOffset": [
-          -216.2065885987422,
-          437.30921522355766
-        ],
-        "ports": [
-          {
-            "name": "outputTransform",
-            "payload": {
-              "base": {
-                "published": false,
-                "connections": [],
-                "id": "FC66A20C-E042-44D3-A86A-EC2622AF6D26",
-                "name": "Transform",
-                "kind": "Outlet"
-              },
-              "type": "Transform",
-              "isParameterPort": false
-            }
-          }
-        ],
-        "id": "D65A89A5-D5CB-4C0A-8991-A0F6F09D37E0"
       }
     },
     {

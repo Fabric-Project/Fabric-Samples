@@ -420,34 +420,6 @@
                   },
                   {
                     "payload" : {
-                      "type" : "Float",
-                      "isParameterPort" : true,
-                      "base" : {
-                        "parameter" : {
-                          "base" : {
-                            "min" : 0.5,
-                            "max" : 64,
-                            "description" : "Point Size",
-                            "value" : 1,
-                            "controlType" : "slider",
-                            "label" : "Point Size",
-                            "defaultValue" : 1,
-                            "id" : "324BF6CC-96BF-44A8-B96A-9329B80EE8E8"
-                          },
-                          "type" : "float"
-                        },
-                        "name" : "Point Size",
-                        "published" : false,
-                        "portDescription" : "Point Size",
-                        "id" : "324BF6CC-96BF-44A8-B96A-9329B80EE8E8",
-                        "kind" : "Inlet"
-                      },
-                      "isProxyPort" : false
-                    },
-                    "name" : "inputPointSize"
-                  },
-                  {
-                    "payload" : {
                       "isParameterPort" : true,
                       "type" : "Bool",
                       "isProxyPort" : false,
@@ -2983,10 +2955,10 @@
                   {
                     "name" : "inputTransforms",
                     "payload" : {
-                      "type" : "Array of Transform",
+                      "type" : "Stream of Transform",
                       "isProxyPort" : false,
                       "base" : {
-                        "portDescription" : "Array of transforms for each instance",
+                        "portDescription" : "One transform per instance",
                         "name" : "Transforms",
                         "kind" : "Inlet",
                         "published" : false,
@@ -5789,34 +5761,6 @@
                     }
                   },
                   {
-                    "name" : "inputPointSize",
-                    "payload" : {
-                      "isProxyPort" : false,
-                      "type" : "Float",
-                      "base" : {
-                        "parameter" : {
-                          "base" : {
-                            "description" : "Point Size",
-                            "label" : "Point Size",
-                            "defaultValue" : 1,
-                            "id" : "720427D2-3B28-421E-90DA-9484C277E7D5",
-                            "controlType" : "slider",
-                            "min" : 0.5,
-                            "max" : 64,
-                            "value" : 1
-                          },
-                          "type" : "float"
-                        },
-                        "kind" : "Inlet",
-                        "id" : "720427D2-3B28-421E-90DA-9484C277E7D5",
-                        "published" : false,
-                        "name" : "Point Size",
-                        "portDescription" : "Point Size"
-                      },
-                      "isParameterPort" : true
-                    }
-                  },
-                  {
                     "name" : "inputReceivesLighting",
                     "payload" : {
                       "base" : {
@@ -6781,10 +6725,10 @@
                         "published" : false,
                         "name" : "Transforms",
                         "id" : "487C8D13-B8A6-4204-B392-3E1F23D1D5B9",
-                        "portDescription" : "Array of transforms for each instance"
+                        "portDescription" : "One transform per instance"
                       },
                       "isProxyPort" : false,
-                      "type" : "Array of Transform",
+                      "type" : "Stream of Transform",
                       "isParameterPort" : false
                     },
                     "name" : "inputTransforms"
@@ -7422,34 +7366,6 @@
                         "published" : false,
                         "portDescription" : "Gamma correction value for color space conversion"
                       }
-                    }
-                  },
-                  {
-                    "name" : "inputPointSize",
-                    "payload" : {
-                      "isProxyPort" : false,
-                      "base" : {
-                        "id" : "C0D1B7ED-5FCF-48D8-8781-0892E4242FE7",
-                        "parameter" : {
-                          "type" : "float",
-                          "base" : {
-                            "controlType" : "slider",
-                            "description" : "Point Size",
-                            "label" : "Point Size",
-                            "value" : 1,
-                            "defaultValue" : 1,
-                            "min" : 0.5,
-                            "max" : 64,
-                            "id" : "C0D1B7ED-5FCF-48D8-8781-0892E4242FE7"
-                          }
-                        },
-                        "kind" : "Inlet",
-                        "published" : false,
-                        "name" : "Point Size",
-                        "portDescription" : "Point Size"
-                      },
-                      "type" : "Float",
-                      "isParameterPort" : true
                     }
                   },
                   {
@@ -8542,6 +8458,49 @@
                 ],
                 "id" : "05C189CE-8C14-413A-866B-023B820D9235"
               }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/ArrayToStreamNode",
+              "value" : {
+                "nodeOffset" : [
+                  113.09923968939347,
+                  -270.2150049039974
+                ],
+                "strategy" : "Transform",
+                "id" : "D243CCD1-2173-448C-94DB-684EAA23B3E6",
+                "ports" : [
+                  {
+                    "name" : "inputArray",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "type" : "Array of Transform",
+                      "isParameterPort" : false,
+                      "base" : {
+                        "kind" : "Inlet",
+                        "portDescription" : "The values to copy to the GPU",
+                        "id" : "D75CB806-8118-4E23-9513-BCB4010A6599",
+                        "published" : false,
+                        "name" : "Array"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "outputStream",
+                    "payload" : {
+                      "base" : {
+                        "id" : "B8A47F5E-E71C-4BAD-A45A-495636E8580F",
+                        "published" : false,
+                        "name" : "Stream",
+                        "portDescription" : "The values as a stream",
+                        "kind" : "Outlet"
+                      },
+                      "type" : "Stream of Transform",
+                      "isParameterPort" : false,
+                      "isProxyPort" : false
+                    }
+                  }
+                ]
+              }
             }
           ],
           "connections" : [
@@ -8672,12 +8631,6 @@
               "active" : true
             },
             {
-              "outletPortID" : "6FCA5A88-0DA7-4FB7-B85C-6485E6CDBF21",
-              "id" : "FBCB9A89-2127-4F18-AAD9-E33087B7629B",
-              "inletPortID" : "487C8D13-B8A6-4204-B392-3E1F23D1D5B9",
-              "active" : true
-            },
-            {
               "outletPortID" : "035325EC-15FF-4557-B546-4230EEC23EB5",
               "id" : "652F8058-6F4E-49F4-8876-F4C987993882",
               "inletPortID" : "605181F1-375D-424E-A049-1F9C71E43276",
@@ -8780,12 +8733,6 @@
               "active" : true
             },
             {
-              "outletPortID" : "6FCA5A88-0DA7-4FB7-B85C-6485E6CDBF21",
-              "id" : "B13F245C-0772-4CAC-8941-2E855A5B3CA3",
-              "inletPortID" : "F9703100-EB7B-45E3-91E4-3D0B37C4875A",
-              "active" : true
-            },
-            {
               "outletPortID" : "5591920A-CAF8-4AF3-867E-7A2555E2600A",
               "id" : "693EFC8F-D8EF-41C6-8CA6-261936A4D838",
               "inletPortID" : "F2C24378-346B-41F5-982C-816F52017698",
@@ -8801,6 +8748,24 @@
               "outletPortID" : "253C253B-8051-4311-B949-BDCDF3020BE0",
               "id" : "EC9CEB0D-3A83-44FD-9BFA-5ACC1A5CB39B",
               "inletPortID" : "1097583F-3C9D-4A3E-84F6-51DA70213FD3",
+              "active" : true
+            },
+            {
+              "outletPortID" : "6FCA5A88-0DA7-4FB7-B85C-6485E6CDBF21",
+              "id" : "4D8DFD5C-4642-4AA6-B84B-DB4CACD9BFEF",
+              "inletPortID" : "D75CB806-8118-4E23-9513-BCB4010A6599",
+              "active" : true
+            },
+            {
+              "outletPortID" : "B8A47F5E-E71C-4BAD-A45A-495636E8580F",
+              "id" : "3EA653F2-2D1F-4736-AD74-E9F2151C3C5B",
+              "inletPortID" : "F9703100-EB7B-45E3-91E4-3D0B37C4875A",
+              "active" : true
+            },
+            {
+              "outletPortID" : "B8A47F5E-E71C-4BAD-A45A-495636E8580F",
+              "id" : "A766DF06-0DDA-4691-9D3C-2E5834620A87",
+              "inletPortID" : "487C8D13-B8A6-4204-B392-3E1F23D1D5B9",
               "active" : true
             }
           ]
