@@ -1,10 +1,10 @@
 // swift-tools-version: 6.0
 
-// Builds the Getting Started sample documents with Fabric's procedural graph API.
+// Builds the Getting Started and Topics sample documents with Fabric's procedural graph API.
 // It lives beside the samples, outside Fabric's own package, so it never builds
 // or runs with Fabric's targets and tests. Run it from the Fabric checkout root:
 //
-//   swift run --package-path "Fabric-Samples/Tools/SampleGenerator" SampleGenerator
+//   swift run --package-path "Fabric-Samples/Tools/SampleGenerator" SampleGenerator [output folder] [--overwrite]
 
 import PackageDescription
 

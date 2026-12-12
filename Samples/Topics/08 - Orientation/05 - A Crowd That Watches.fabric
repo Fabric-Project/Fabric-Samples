@@ -1,0 +1,3309 @@
+{
+  "nodeMap" : [
+    {
+      "type" : "graphics.fabric.CoreNodes\/NumberIntegralNode",
+      "value" : {
+        "nodeOffset" : [
+          75,
+          45
+        ],
+        "ports" : [
+          {
+            "name" : "inputNumber",
+            "payload" : {
+              "base" : {
+                "name" : "Number",
+                "id" : "D4860736-77DB-43E5-80BE-EADF0F229CD9",
+                "publishedName" : "Ball Speed",
+                "kind" : "Inlet",
+                "published" : true,
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "min" : 0,
+                    "id" : "D4860736-77DB-43E5-80BE-EADF0F229CD9",
+                    "value" : 0.7,
+                    "max" : 1,
+                    "defaultValue" : 0,
+                    "description" : "Value to integrate over time",
+                    "label" : "Ball Speed",
+                    "controlType" : "inputfield"
+                  }
+                },
+                "portDescription" : "Value to integrate over time"
+              },
+              "type" : "Float",
+              "isProxyPort" : false,
+              "isParameterPort" : true
+            }
+          },
+          {
+            "name" : "inputReset",
+            "payload" : {
+              "base" : {
+                "published" : false,
+                "kind" : "Inlet",
+                "portDescription" : "Hold the Integral at zero while on",
+                "id" : "5CE155ED-CEFC-4849-9C51-0761652B13AD",
+                "name" : "Reset",
+                "parameter" : {
+                  "base" : {
+                    "description" : "Hold the Integral at zero while on",
+                    "defaultValue" : false,
+                    "label" : "Reset",
+                    "value" : false,
+                    "controlType" : "button",
+                    "id" : "5CE155ED-CEFC-4849-9C51-0761652B13AD"
+                  },
+                  "type" : "bool"
+                }
+              },
+              "type" : "Bool",
+              "isProxyPort" : false,
+              "isParameterPort" : true
+            }
+          },
+          {
+            "name" : "outputNumber",
+            "payload" : {
+              "base" : {
+                "name" : "Number",
+                "kind" : "Outlet",
+                "portDescription" : "Accumulated sum of input values over time",
+                "id" : "E054210A-1620-41F1-981F-B7CE00CE6D26",
+                "published" : false
+              },
+              "type" : "Float",
+              "isParameterPort" : false,
+              "isProxyPort" : false
+            }
+          }
+        ],
+        "id" : "A304DF23-9FD4-4F2D-B298-9B88E3500F2E",
+        "userName" : "Ball Speed"
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/MathExpressionNode",
+      "value" : {
+        "id" : "BEBEE3CF-D8F7-466C-83A8-3D8B026FBD22",
+        "stringExpression" : "vec3(cos(time) * 1.1, sin(time * 1.7) * 0.6, 0.45)",
+        "nodeOffset" : [
+          305,
+          32.5
+        ],
+        "ports" : [
+          {
+            "name" : "time",
+            "payload" : {
+              "type" : "Float",
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "base" : {
+                "kind" : "Inlet",
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "max" : 1,
+                    "label" : "time",
+                    "defaultValue" : 0,
+                    "id" : "190D1B70-FF2F-4061-95D8-19AA83820A23",
+                    "value" : 0,
+                    "controlType" : "inputfield",
+                    "description" : "",
+                    "min" : 0
+                  }
+                },
+                "published" : false,
+                "id" : "190D1B70-FF2F-4061-95D8-19AA83820A23",
+                "name" : "time"
+              }
+            }
+          },
+          {
+            "name" : "result",
+            "payload" : {
+              "isParameterPort" : false,
+              "base" : {
+                "name" : "result",
+                "id" : "87DA8A60-19B2-4A76-A39A-3DF370567405",
+                "kind" : "Outlet",
+                "published" : false
+              },
+              "type" : "Vector 3",
+              "isProxyPort" : false
+            }
+          }
+        ],
+        "userName" : "Ball Spot"
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/IteratorNode",
+      "value" : {
+        "ports" : [
+          {
+            "payload" : {
+              "type" : "Int",
+              "base" : {
+                "parameter" : {
+                  "base" : {
+                    "description" : "Number of times to execute the subgraph",
+                    "controlType" : "inputfield",
+                    "max" : 2,
+                    "id" : "3CFEFCFD-EAF9-4E48-A548-2F1F2CB68DB0",
+                    "label" : "Iterations",
+                    "min" : 100,
+                    "value" : 45,
+                    "defaultValue" : 0
+                  },
+                  "type" : "int"
+                },
+                "name" : "Iterations",
+                "published" : false,
+                "portDescription" : "Number of times to execute the subgraph",
+                "kind" : "Inlet",
+                "id" : "3CFEFCFD-EAF9-4E48-A548-2F1F2CB68DB0"
+              },
+              "isProxyPort" : false,
+              "isParameterPort" : true
+            },
+            "name" : "inputIteratonCount"
+          }
+        ],
+        "proxyPorts" : [
+          {
+            "isProxyPort" : true,
+            "isParameterPort" : true,
+            "base" : {
+              "innerPortID" : "4C66336D-1BDB-4122-9572-1CE07A7E8C13",
+              "id" : "4C66336D-1BDB-4122-9572-1CE07A7E8C13",
+              "portDescription" : "Input Vector 3",
+              "kind" : "Inlet",
+              "published" : false,
+              "declaredPortType" : "Vector 3",
+              "name" : "Vector 3"
+            },
+            "type" : "Vector 3"
+          }
+        ],
+        "id" : "BE467D0F-1FC6-40C8-A307-023D4E29BB1F",
+        "userName" : "Crowd",
+        "nodeOffset" : [
+          809,
+          45
+        ],
+        "subGraph" : {
+          "id" : "46E250CF-EEEF-428A-819C-69DC274232F7",
+          "notes" : [
+            {
+              "id" : "A6062E9B-68F3-4E02-AA93-BB7D150642C9",
+              "rect" : [
+                [
+                  -620,
+                  0
+                ],
+                [
+                  560,
+                  176
+                ]
+              ],
+              "note" : "### Inside: one watcher\n\n1. **Which One Am I?** counts 0, 1, 2 … 44.\n2. **My Spot** turns that into a place in a grid 9 wide. `mod(index, 9)` is the column, and `floor(index \/ 9)` is the row.\n3. **Look at It** aims from *my* spot to the thing to watch."
+            }
+          ],
+          "version" : {
+            "beta" : {
+
+            }
+          },
+          "requiredPlugins" : [
+            {
+              "id" : "graphics.fabric.CoreNodes",
+              "version" : "1.0.0"
+            }
+          ],
+          "nodeMap" : [
+            {
+              "type" : "graphics.fabric.CoreNodes\/IteratorInfoNode",
+              "value" : {
+                "id" : "0CFF8C39-EA99-4CD7-8580-9A98BDC14DA0",
+                "outputIndexPort" : {
+                  "id" : "C5697D24-0478-4C02-9742-45505EEBD31B",
+                  "name" : "Current Iteration",
+                  "kind" : "Outlet",
+                  "published" : false
+                },
+                "outputIterationCountPort" : {
+                  "id" : "AA44AC90-B325-4EE2-9E2B-361D1284E5F5",
+                  "name" : "Number of Iterations",
+                  "kind" : "Outlet",
+                  "published" : false
+                },
+                "ports" : [
+
+                ],
+                "nodeOffset" : [
+                  75,
+                  57.5
+                ],
+                "userName" : "Which One Am I?",
+                "outputProgressPort" : {
+                  "id" : "5E46C00E-3586-48D9-9CC9-A05295A4D4D5",
+                  "name" : "Iterator Progress",
+                  "kind" : "Outlet",
+                  "published" : false
+                }
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/MathExpressionNode",
+              "value" : {
+                "nodeOffset" : [
+                  305,
+                  32.5
+                ],
+                "id" : "A6E4F2C9-7CE7-4A40-9AC1-363BA7EE49F4",
+                "userName" : "My Spot",
+                "ports" : [
+                  {
+                    "name" : "index",
+                    "payload" : {
+                      "type" : "Float",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "published" : false,
+                        "parameter" : {
+                          "base" : {
+                            "max" : 1,
+                            "description" : "",
+                            "id" : "02F2F104-3126-4EAA-B750-373816A0F261",
+                            "defaultValue" : 0,
+                            "min" : 0,
+                            "controlType" : "inputfield",
+                            "label" : "index",
+                            "value" : 0
+                          },
+                          "type" : "float"
+                        },
+                        "id" : "02F2F104-3126-4EAA-B750-373816A0F261",
+                        "name" : "index",
+                        "kind" : "Inlet"
+                      },
+                      "isParameterPort" : true
+                    }
+                  },
+                  {
+                    "name" : "result",
+                    "payload" : {
+                      "type" : "Vector 3",
+                      "base" : {
+                        "name" : "result",
+                        "kind" : "Outlet",
+                        "id" : "D2BA43AF-A349-408B-AC29-701573B26568",
+                        "published" : false
+                      },
+                      "isProxyPort" : false,
+                      "isParameterPort" : false
+                    }
+                  }
+                ],
+                "stringExpression" : "vec3((mod(index, 9) - 4) * 0.3, (floor(index \/ 9) - 2) * 0.36, 0)"
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/PassThroughNode<SIMD3<Float>>",
+              "value" : {
+                "nodeOffset" : [
+                  305,
+                  362.5
+                ],
+                "ports" : [
+                  {
+                    "name" : "input",
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "type" : "Vector 3",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "4C66336D-1BDB-4122-9572-1CE07A7E8C13",
+                        "published" : true,
+                        "name" : "Vector 3",
+                        "portDescription" : "Input Vector 3",
+                        "parameter" : {
+                          "type" : "float3",
+                          "base" : {
+                            "id" : "4C66336D-1BDB-4122-9572-1CE07A7E8C13",
+                            "max" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "controlType" : "inputfield",
+                            "label" : "What to Watch",
+                            "value" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "description" : "Input Vector 3",
+                            "defaultValue" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        "publishedName" : "What to Watch",
+                        "kind" : "Inlet"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "output",
+                    "payload" : {
+                      "base" : {
+                        "name" : "Vector 3",
+                        "portDescription" : "Output Vector 3",
+                        "id" : "5FFFE831-119E-4B3F-AB12-DCF955BA70F7",
+                        "published" : false,
+                        "kind" : "Outlet"
+                      },
+                      "isProxyPort" : false,
+                      "isParameterPort" : false,
+                      "type" : "Vector 3"
+                    }
+                  }
+                ],
+                "userName" : "What to Watch",
+                "id" : "2445B384-5E49-4EDA-8725-4397CA68B120"
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/ComposeOrientationNode",
+              "value" : {
+                "userName" : "Tip First",
+                "strategy" : "Euler",
+                "id" : "88A597B5-7DE1-4746-8C5B-261B3CFDBD9B",
+                "ports" : [
+                  {
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "type" : "Float",
+                      "isParameterPort" : true,
+                      "base" : {
+                        "portDescription" : "Rotation around the X axis in degrees",
+                        "parameter" : {
+                          "base" : {
+                            "min" : 0,
+                            "defaultValue" : 0,
+                            "description" : "Rotation around the X axis in degrees",
+                            "controlType" : "inputfield",
+                            "id" : "ADCEAEFD-72D9-4295-B5CD-C556D6652712",
+                            "label" : "X (Pitch)",
+                            "max" : 1,
+                            "value" : -90
+                          },
+                          "type" : "float"
+                        },
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "id" : "ADCEAEFD-72D9-4295-B5CD-C556D6652712",
+                        "name" : "X (Pitch)"
+                      }
+                    },
+                    "name" : "inputX"
+                  },
+                  {
+                    "payload" : {
+                      "base" : {
+                        "portDescription" : "Rotation around the Y axis in degrees",
+                        "id" : "9E0EF3D1-6F6B-4817-9AFE-6518BFDD1561",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "defaultValue" : 0,
+                            "min" : 0,
+                            "id" : "9E0EF3D1-6F6B-4817-9AFE-6518BFDD1561",
+                            "value" : 0,
+                            "controlType" : "inputfield",
+                            "label" : "Y (Yaw)",
+                            "description" : "Rotation around the Y axis in degrees",
+                            "max" : 1
+                          }
+                        },
+                        "name" : "Y (Yaw)"
+                      },
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "type" : "Float"
+                    },
+                    "name" : "inputY"
+                  },
+                  {
+                    "payload" : {
+                      "base" : {
+                        "id" : "B8C93803-BB41-492F-974E-D54AA9C9E063",
+                        "published" : false,
+                        "portDescription" : "Rotation around the Z axis in degrees",
+                        "kind" : "Inlet",
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "controlType" : "inputfield",
+                            "label" : "Z (Roll)",
+                            "value" : 0,
+                            "description" : "Rotation around the Z axis in degrees",
+                            "id" : "B8C93803-BB41-492F-974E-D54AA9C9E063",
+                            "defaultValue" : 0,
+                            "min" : 0,
+                            "max" : 1
+                          }
+                        },
+                        "name" : "Z (Roll)"
+                      },
+                      "type" : "Float",
+                      "isParameterPort" : true,
+                      "isProxyPort" : false
+                    },
+                    "name" : "inputZ"
+                  },
+                  {
+                    "payload" : {
+                      "type" : "Vector 4",
+                      "base" : {
+                        "name" : "Orientation",
+                        "published" : false,
+                        "kind" : "Outlet",
+                        "id" : "2A2682A0-8F09-42C6-8B55-93C4370F2E5A",
+                        "portDescription" : "Quaternion orientation (X, Y, Z, W)"
+                      },
+                      "isParameterPort" : false,
+                      "isProxyPort" : false
+                    },
+                    "name" : "outputOrientation"
+                  }
+                ],
+                "nodeOffset" : [
+                  305,
+                  617.5
+                ]
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/ComposeOrientationNode",
+              "value" : {
+                "userName" : "Look at It",
+                "strategy" : "Target",
+                "id" : "744ADC68-A6F7-48D7-99F8-BA887F224024",
+                "nodeOffset" : [
+                  535,
+                  57.5
+                ],
+                "ports" : [
+                  {
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "type" : "Vector 3",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "kind" : "Inlet",
+                        "id" : "44225D95-004F-40A6-8D85-C790D8EA05FB",
+                        "published" : false,
+                        "portDescription" : "Viewpoint position (XYZ)",
+                        "name" : "Position",
+                        "parameter" : {
+                          "type" : "float3",
+                          "base" : {
+                            "id" : "44225D95-004F-40A6-8D85-C790D8EA05FB",
+                            "label" : "Position",
+                            "controlType" : "inputfield",
+                            "description" : "Viewpoint position (XYZ)",
+                            "defaultValue" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "max" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "value" : [
+                              0,
+                              0,
+                              0
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "name" : "inputPosition"
+                  },
+                  {
+                    "payload" : {
+                      "base" : {
+                        "parameter" : {
+                          "type" : "float3",
+                          "base" : {
+                            "max" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "description" : "World-space target to face (XYZ)",
+                            "controlType" : "inputfield",
+                            "value" : [
+                              0,
+                              0,
+                              1
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "defaultValue" : [
+                              0,
+                              0,
+                              1
+                            ],
+                            "label" : "Target",
+                            "id" : "C094E69D-48BE-416F-9DF1-7DE5229442BB"
+                          }
+                        },
+                        "kind" : "Inlet",
+                        "name" : "Target",
+                        "published" : false,
+                        "portDescription" : "World-space target to face (XYZ)",
+                        "id" : "C094E69D-48BE-416F-9DF1-7DE5229442BB"
+                      },
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "type" : "Vector 3"
+                    },
+                    "name" : "inputTarget"
+                  },
+                  {
+                    "payload" : {
+                      "type" : "Vector 4",
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "3DE3D24D-35CF-47F0-8463-76780450CE90",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "name" : "Aim Offset",
+                        "portDescription" : "Rotation in the look frame after aiming (identity looks at, 180° looks away). Quaternion (X, Y, Z, W)",
+                        "parameter" : {
+                          "base" : {
+                            "value" : [
+                              0,
+                              0,
+                              0,
+                              1
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "description" : "Rotation in the look frame after aiming (identity looks at, 180° looks away). Quaternion (X, Y, Z, W)",
+                            "label" : "Aim Offset",
+                            "id" : "3DE3D24D-35CF-47F0-8463-76780450CE90",
+                            "controlType" : "inputfield",
+                            "defaultValue" : [
+                              0,
+                              0,
+                              0,
+                              1
+                            ],
+                            "max" : [
+                              1,
+                              1,
+                              1,
+                              1
+                            ]
+                          },
+                          "type" : "float4"
+                        }
+                      }
+                    },
+                    "name" : "inputAimOffset"
+                  },
+                  {
+                    "payload" : {
+                      "type" : "Vector 4",
+                      "isParameterPort" : false,
+                      "base" : {
+                        "published" : false,
+                        "kind" : "Outlet",
+                        "portDescription" : "Quaternion orientation (X, Y, Z, W)",
+                        "id" : "4EACE747-322C-4D23-9DFE-11B3DB7F4A77",
+                        "name" : "Orientation"
+                      },
+                      "isProxyPort" : false
+                    },
+                    "name" : "outputOrientation"
+                  }
+                ]
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/ConeGeometryNode",
+              "value" : {
+                "id" : "821E6355-245A-4252-ACAE-ED90403C4E5C",
+                "userName" : "Pointer Shape",
+                "nodeOffset" : [
+                  545,
+                  425
+                ],
+                "ports" : [
+                  {
+                    "name" : "inputRadius",
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "base" : {
+                        "published" : false,
+                        "kind" : "Inlet",
+                        "portDescription" : "Radius of the cone base in world units",
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "max" : 1,
+                            "id" : "4B06E2C7-959E-4E8B-B754-20BE877B463B",
+                            "min" : 0,
+                            "description" : "Radius of the cone base in world units",
+                            "controlType" : "inputfield",
+                            "label" : "Radius",
+                            "value" : 0.06,
+                            "defaultValue" : 1
+                          }
+                        },
+                        "id" : "4B06E2C7-959E-4E8B-B754-20BE877B463B",
+                        "name" : "Radius"
+                      },
+                      "isProxyPort" : false,
+                      "type" : "Float"
+                    }
+                  },
+                  {
+                    "name" : "inputHeight",
+                    "payload" : {
+                      "base" : {
+                        "published" : false,
+                        "id" : "A5C58ACB-1217-49CF-80A2-7C61AF386EBE",
+                        "name" : "Height",
+                        "portDescription" : "Height of the cone from base to tip in world units",
+                        "kind" : "Inlet",
+                        "parameter" : {
+                          "base" : {
+                            "description" : "Height of the cone from base to tip in world units",
+                            "controlType" : "inputfield",
+                            "min" : 0,
+                            "id" : "A5C58ACB-1217-49CF-80A2-7C61AF386EBE",
+                            "max" : 1,
+                            "defaultValue" : 2,
+                            "label" : "Height",
+                            "value" : 0.26
+                          },
+                          "type" : "float"
+                        }
+                      },
+                      "isParameterPort" : true,
+                      "type" : "Float",
+                      "isProxyPort" : false
+                    }
+                  },
+                  {
+                    "name" : "inputAngularResolution",
+                    "payload" : {
+                      "base" : {
+                        "parameter" : {
+                          "type" : "int",
+                          "base" : {
+                            "max" : 2147483647,
+                            "defaultValue" : 20,
+                            "value" : 32,
+                            "label" : "Angular Segments",
+                            "min" : -2147483648,
+                            "controlType" : "inputfield",
+                            "id" : "5E94FB73-405D-43A5-83FE-B2BB898356C1",
+                            "description" : "Number of segments around the cone circumference"
+                          }
+                        },
+                        "name" : "Angular Segments",
+                        "portDescription" : "Number of segments around the cone circumference",
+                        "published" : false,
+                        "kind" : "Inlet",
+                        "id" : "5E94FB73-405D-43A5-83FE-B2BB898356C1"
+                      },
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "type" : "Int"
+                    }
+                  },
+                  {
+                    "name" : "inputRadialResolution",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "base" : {
+                        "name" : "Radial Segments",
+                        "portDescription" : "Number of segments from center to edge on the base",
+                        "published" : false,
+                        "parameter" : {
+                          "type" : "int",
+                          "base" : {
+                            "label" : "Radial Segments",
+                            "id" : "65961984-E510-4C19-BCF4-A072366EBB36",
+                            "defaultValue" : 2,
+                            "description" : "Number of segments from center to edge on the base",
+                            "value" : 2,
+                            "min" : -2147483648,
+                            "max" : 2147483647,
+                            "controlType" : "inputfield"
+                          }
+                        },
+                        "id" : "65961984-E510-4C19-BCF4-A072366EBB36",
+                        "kind" : "Inlet"
+                      },
+                      "type" : "Int"
+                    }
+                  },
+                  {
+                    "name" : "inputVerticalResolution",
+                    "payload" : {
+                      "base" : {
+                        "published" : false,
+                        "parameter" : {
+                          "base" : {
+                            "value" : 2,
+                            "defaultValue" : 2,
+                            "min" : -2147483648,
+                            "label" : "Vertical Segments",
+                            "description" : "Number of segments along the cone height",
+                            "max" : 2147483647,
+                            "controlType" : "inputfield",
+                            "id" : "AFB22EEC-3EA9-4791-96B0-99CEA102618F"
+                          },
+                          "type" : "int"
+                        },
+                        "id" : "AFB22EEC-3EA9-4791-96B0-99CEA102618F",
+                        "name" : "Vertical Segments",
+                        "kind" : "Inlet",
+                        "portDescription" : "Number of segments along the cone height"
+                      },
+                      "type" : "Int",
+                      "isParameterPort" : true,
+                      "isProxyPort" : false
+                    }
+                  },
+                  {
+                    "name" : "inputPrimitiveType",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "base" : {
+                        "name" : "Primitive",
+                        "parameter" : {
+                          "base" : {
+                            "defaultValue" : "Triangle",
+                            "label" : "Primitive",
+                            "options" : [
+                              "Point",
+                              "Line",
+                              "Line Strip",
+                              "Triangle",
+                              "Triangle Strip"
+                            ],
+                            "controlType" : "dropdown",
+                            "value" : "Triangle",
+                            "id" : "28079592-E9D0-4090-8BB2-0DAA834A192E",
+                            "description" : "Rendering primitive type for the geometry mesh"
+                          },
+                          "type" : "string"
+                        },
+                        "published" : false,
+                        "portDescription" : "Rendering primitive type for the geometry mesh",
+                        "id" : "28079592-E9D0-4090-8BB2-0DAA834A192E",
+                        "kind" : "Inlet"
+                      },
+                      "type" : "String",
+                      "isParameterPort" : true
+                    }
+                  },
+                  {
+                    "name" : "outputGeometry",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "829BA40B-856D-4181-9C19-7824DB087C95",
+                        "portDescription" : "The generated geometry mesh",
+                        "name" : "Geometry",
+                        "published" : false,
+                        "kind" : "Outlet"
+                      },
+                      "type" : "Geometry",
+                      "isParameterPort" : false
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/StandardMaterialNode",
+              "value" : {
+                "nodeOffset" : [
+                  557,
+                  830
+                ],
+                "ports" : [
+                  {
+                    "name" : "inputDiffuseTexture",
+                    "payload" : {
+                      "type" : "Image",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "kind" : "Inlet",
+                        "id" : "9788606B-85A5-481B-AE16-0EDDD48FC9DD",
+                        "published" : false,
+                        "portDescription" : "Base color\/albedo texture map",
+                        "name" : "Diffuse Texture"
+                      },
+                      "isParameterPort" : false
+                    }
+                  },
+                  {
+                    "name" : "inputNormalTexture",
+                    "payload" : {
+                      "base" : {
+                        "name" : "Normal Texture",
+                        "kind" : "Inlet",
+                        "id" : "EE203082-D723-4A61-990F-F1CDD29580EC",
+                        "published" : false,
+                        "portDescription" : "Normal map for surface detail"
+                      },
+                      "isParameterPort" : false,
+                      "type" : "Image",
+                      "isProxyPort" : false
+                    }
+                  },
+                  {
+                    "name" : "inputEmissiveTexture",
+                    "payload" : {
+                      "type" : "Image",
+                      "isProxyPort" : false,
+                      "isParameterPort" : false,
+                      "base" : {
+                        "id" : "571D72AF-88BB-478C-9519-9D5AF647CEAE",
+                        "name" : "Emissive Texture",
+                        "published" : false,
+                        "portDescription" : "Emission\/glow texture map",
+                        "kind" : "Inlet"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "inputSpecularTexture",
+                    "payload" : {
+                      "type" : "Image",
+                      "isParameterPort" : false,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "6C620AAB-CA53-4048-8D70-3A96435F384D",
+                        "portDescription" : "Specular intensity texture map",
+                        "published" : false,
+                        "name" : "Specular Texture",
+                        "kind" : "Inlet"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "inputRoughnessTexture",
+                    "payload" : {
+                      "isParameterPort" : false,
+                      "type" : "Image",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "name" : "Roughness Texture",
+                        "kind" : "Inlet",
+                        "portDescription" : "Surface roughness texture map",
+                        "published" : false,
+                        "id" : "82AA63EC-E95D-4856-B67D-6F6B1B1F4AAB"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "inputMetallicTexture",
+                    "payload" : {
+                      "isParameterPort" : false,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "191F2D09-B4B2-4364-8878-F9DF6ABDF409",
+                        "name" : "Metallic Texture",
+                        "kind" : "Inlet",
+                        "portDescription" : "Metallic property texture map",
+                        "published" : false
+                      },
+                      "type" : "Image"
+                    }
+                  },
+                  {
+                    "name" : "inputBaseColor",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "base" : {
+                        "parameter" : {
+                          "type" : "float4",
+                          "base" : {
+                            "controlType" : "colorpicker",
+                            "description" : "Base diffuse color of the material (RGBA)",
+                            "min" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "value" : [
+                              0.15,
+                              0.55,
+                              1,
+                              1
+                            ],
+                            "defaultValue" : [
+                              1,
+                              1,
+                              1,
+                              1
+                            ],
+                            "id" : "11F4020B-2F50-446A-B0B7-8AC26D9C2867",
+                            "label" : "Base Color",
+                            "max" : [
+                              1,
+                              1,
+                              1,
+                              1
+                            ]
+                          }
+                        },
+                        "name" : "Base Color",
+                        "published" : false,
+                        "kind" : "Inlet",
+                        "portDescription" : "Base diffuse color of the material (RGBA)",
+                        "id" : "11F4020B-2F50-446A-B0B7-8AC26D9C2867"
+                      },
+                      "isParameterPort" : true,
+                      "type" : "Color"
+                    }
+                  },
+                  {
+                    "name" : "inputEmissiveColor",
+                    "payload" : {
+                      "base" : {
+                        "published" : false,
+                        "id" : "AFCBF33C-C5A6-48E6-984F-8FE7064A8FB8",
+                        "portDescription" : "Self-illumination color independent of lighting (RGBA)",
+                        "kind" : "Inlet",
+                        "parameter" : {
+                          "type" : "float4",
+                          "base" : {
+                            "description" : "Self-illumination color independent of lighting (RGBA)",
+                            "id" : "AFCBF33C-C5A6-48E6-984F-8FE7064A8FB8",
+                            "value" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "controlType" : "colorpicker",
+                            "max" : [
+                              1,
+                              1,
+                              1,
+                              1
+                            ],
+                            "label" : "Emissive Color",
+                            "defaultValue" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        "name" : "Emissive Color"
+                      },
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "type" : "Color"
+                    }
+                  },
+                  {
+                    "name" : "inputSpecular",
+                    "payload" : {
+                      "base" : {
+                        "id" : "2BD0A049-5B2F-4E3C-B498-9617023E7A09",
+                        "name" : "Specular",
+                        "parameter" : {
+                          "base" : {
+                            "id" : "2BD0A049-5B2F-4E3C-B498-9617023E7A09",
+                            "controlType" : "slider",
+                            "defaultValue" : 0.25,
+                            "description" : "Intensity of specular highlights (0 = none, 1 = full)",
+                            "max" : 1,
+                            "value" : 0.25,
+                            "min" : 0,
+                            "label" : "Specular"
+                          },
+                          "type" : "float"
+                        },
+                        "portDescription" : "Intensity of specular highlights (0 = none, 1 = full)",
+                        "published" : false,
+                        "kind" : "Inlet"
+                      },
+                      "isParameterPort" : true,
+                      "type" : "Float",
+                      "isProxyPort" : false
+                    }
+                  },
+                  {
+                    "name" : "inputRoughness",
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "type" : "Float",
+                      "base" : {
+                        "id" : "13A0423F-6259-4A3E-9A71-588D6DEE4FC1",
+                        "name" : "Roughness",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "portDescription" : "Surface roughness where 0 is smooth and 1 is fully rough",
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "id" : "13A0423F-6259-4A3E-9A71-588D6DEE4FC1",
+                            "defaultValue" : 0.25,
+                            "label" : "Roughness",
+                            "controlType" : "slider",
+                            "value" : 0.4,
+                            "max" : 1,
+                            "min" : 0,
+                            "description" : "Surface roughness where 0 is smooth and 1 is fully rough"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name" : "inputMetallic",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "base" : {
+                        "published" : false,
+                        "parameter" : {
+                          "base" : {
+                            "max" : 1,
+                            "value" : 0,
+                            "min" : 0,
+                            "id" : "BE904A52-75B8-478F-BF0C-B8FDF2F315C1",
+                            "description" : "Metallic property where 0 is dielectric and 1 is pure metal",
+                            "controlType" : "slider",
+                            "defaultValue" : 0.75,
+                            "label" : "Metallic"
+                          },
+                          "type" : "float"
+                        },
+                        "portDescription" : "Metallic property where 0 is dielectric and 1 is pure metal",
+                        "id" : "BE904A52-75B8-478F-BF0C-B8FDF2F315C1",
+                        "kind" : "Inlet",
+                        "name" : "Metallic"
+                      },
+                      "type" : "Float"
+                    }
+                  },
+                  {
+                    "name" : "inputOcclusion",
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "base" : {
+                        "published" : false,
+                        "parameter" : {
+                          "base" : {
+                            "min" : 0,
+                            "label" : "Occlusion",
+                            "id" : "BB2FAFE8-FB07-4609-9370-E8E1CF2AD00E",
+                            "max" : 1,
+                            "controlType" : "slider",
+                            "description" : "Ambient occlusion factor to darken crevices (0-1)",
+                            "value" : 1,
+                            "defaultValue" : 0.75
+                          },
+                          "type" : "float"
+                        },
+                        "kind" : "Inlet",
+                        "portDescription" : "Ambient occlusion factor to darken crevices (0-1)",
+                        "name" : "Occlusion",
+                        "id" : "BB2FAFE8-FB07-4609-9370-E8E1CF2AD00E"
+                      },
+                      "isProxyPort" : false,
+                      "type" : "Float"
+                    }
+                  },
+                  {
+                    "name" : "inputEnvironmentIntensity",
+                    "payload" : {
+                      "base" : {
+                        "portDescription" : "Strength of environment map reflections (0-1)",
+                        "id" : "29AFF6C7-F3BB-4204-AE3B-4081531E25B1",
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "max" : 1,
+                            "defaultValue" : 1,
+                            "controlType" : "slider",
+                            "description" : "Strength of environment map reflections (0-1)",
+                            "id" : "29AFF6C7-F3BB-4204-AE3B-4081531E25B1",
+                            "label" : "Environment Intensity",
+                            "value" : 1,
+                            "min" : 0
+                          }
+                        },
+                        "name" : "Environment Intensity",
+                        "published" : false,
+                        "kind" : "Inlet"
+                      },
+                      "type" : "Float",
+                      "isProxyPort" : false,
+                      "isParameterPort" : true
+                    }
+                  },
+                  {
+                    "name" : "inputGammaCorrection",
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "type" : "Float",
+                      "base" : {
+                        "id" : "3A86F501-910B-4F18-8088-41C4934A0C15",
+                        "kind" : "Inlet",
+                        "name" : "Gamma Correction",
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "controlType" : "slider",
+                            "label" : "Gamma Correction",
+                            "id" : "3A86F501-910B-4F18-8088-41C4934A0C15",
+                            "defaultValue" : 1,
+                            "max" : 2.4,
+                            "min" : 0,
+                            "description" : "Gamma correction value for color space conversion",
+                            "value" : 1
+                          }
+                        },
+                        "published" : false,
+                        "portDescription" : "Gamma correction value for color space conversion"
+                      },
+                      "isParameterPort" : true
+                    }
+                  },
+                  {
+                    "name" : "inputReceivesLighting",
+                    "payload" : {
+                      "type" : "Bool",
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "kind" : "Inlet",
+                        "name" : "Receives Lighting",
+                        "parameter" : {
+                          "base" : {
+                            "defaultValue" : true,
+                            "label" : "Receives Lighting",
+                            "value" : true,
+                            "id" : "EB3F5B28-E637-4FEB-9AB1-5928B69F5594",
+                            "controlType" : "button",
+                            "description" : "When enabled, the material responds to scene lighting"
+                          },
+                          "type" : "bool"
+                        },
+                        "published" : false,
+                        "id" : "EB3F5B28-E637-4FEB-9AB1-5928B69F5594",
+                        "portDescription" : "When enabled, the material responds to scene lighting"
+                      }
+                    }
+                  },
+                  {
+                    "name" : "inputWriteDepth",
+                    "payload" : {
+                      "type" : "Bool",
+                      "isParameterPort" : true,
+                      "base" : {
+                        "name" : "Write Depth",
+                        "portDescription" : "When enabled, writes depth values to the depth buffer",
+                        "parameter" : {
+                          "type" : "bool",
+                          "base" : {
+                            "value" : true,
+                            "description" : "When enabled, writes depth values to the depth buffer",
+                            "defaultValue" : true,
+                            "id" : "AB88D05A-9431-4A94-AE86-3EF5E66EAE7D",
+                            "controlType" : "button",
+                            "label" : "Write Depth"
+                          }
+                        },
+                        "id" : "AB88D05A-9431-4A94-AE86-3EF5E66EAE7D",
+                        "kind" : "Inlet",
+                        "published" : false
+                      },
+                      "isProxyPort" : false
+                    }
+                  },
+                  {
+                    "name" : "inputDepthTest",
+                    "payload" : {
+                      "base" : {
+                        "name" : "Depth Test",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "parameter" : {
+                          "type" : "bool",
+                          "base" : {
+                            "description" : "When enabled, performs depth testing against existing geometry",
+                            "label" : "Depth Test",
+                            "defaultValue" : true,
+                            "id" : "67CEF7F1-A710-4F2F-AC29-A47CFA6904FF",
+                            "controlType" : "button",
+                            "value" : true
+                          }
+                        },
+                        "id" : "67CEF7F1-A710-4F2F-AC29-A47CFA6904FF",
+                        "portDescription" : "When enabled, performs depth testing against existing geometry"
+                      },
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "type" : "Bool"
+                    }
+                  },
+                  {
+                    "name" : "inputBlending",
+                    "payload" : {
+                      "base" : {
+                        "name" : "Blending Mode",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "portDescription" : "Blending mode for combining with background pixels",
+                        "id" : "4EB184DE-C5E7-48D0-A0A7-964CBF774D2C",
+                        "parameter" : {
+                          "base" : {
+                            "controlType" : "dropdown",
+                            "options" : [
+                              "Disabled",
+                              "Alpha",
+                              "Additive",
+                              "Subtractive"
+                            ],
+                            "defaultValue" : "Disabled",
+                            "id" : "4EB184DE-C5E7-48D0-A0A7-964CBF774D2C",
+                            "description" : "Blending mode for combining with background pixels",
+                            "label" : "Blending Mode",
+                            "value" : "Disabled"
+                          },
+                          "type" : "string"
+                        }
+                      },
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "type" : "String"
+                    }
+                  },
+                  {
+                    "name" : "inputShadowAlpha",
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "type" : "String",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "portDescription" : "How alpha shapes the shadow this material casts. Opaque casts everywhere it draws; Cutoff casts and draws only where alpha reaches the cutoff; Hashed casts with a chance equal to alpha, for soft, partial shadows. Automatic is Hashed with Alpha blending, Cutoff for disc and image points, and Opaque otherwise",
+                        "id" : "20100625-291B-4B51-B9F2-0321250A8B0F",
+                        "name" : "Shadow Alpha",
+                        "parameter" : {
+                          "type" : "string",
+                          "base" : {
+                            "defaultValue" : "Automatic",
+                            "label" : "Shadow Alpha",
+                            "controlType" : "dropdown",
+                            "description" : "How alpha shapes the shadow this material casts. Opaque casts everywhere it draws; Cutoff casts and draws only where alpha reaches the cutoff; Hashed casts with a chance equal to alpha, for soft, partial shadows. Automatic is Hashed with Alpha blending, Cutoff for disc and image points, and Opaque otherwise",
+                            "options" : [
+                              "Automatic",
+                              "Opaque",
+                              "Cutoff",
+                              "Hashed"
+                            ],
+                            "id" : "20100625-291B-4B51-B9F2-0321250A8B0F",
+                            "value" : "Automatic"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name" : "inputShadowAlphaCutoff",
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "base" : {
+                        "parameter" : {
+                          "type" : "float",
+                          "base" : {
+                            "min" : 0,
+                            "label" : "Shadow Alpha Cutoff",
+                            "id" : "608E7420-91E6-4854-82BF-19723A0D0F3F",
+                            "description" : "With Cutoff, pixels whose alpha is below this neither draw nor cast a shadow",
+                            "max" : 1,
+                            "controlType" : "slider",
+                            "defaultValue" : 0.5,
+                            "value" : 0.5
+                          }
+                        },
+                        "portDescription" : "With Cutoff, pixels whose alpha is below this neither draw nor cast a shadow",
+                        "published" : false,
+                        "kind" : "Inlet",
+                        "name" : "Shadow Alpha Cutoff",
+                        "id" : "608E7420-91E6-4854-82BF-19723A0D0F3F"
+                      },
+                      "isProxyPort" : false,
+                      "type" : "Float"
+                    }
+                  },
+                  {
+                    "name" : "outputMaterial",
+                    "payload" : {
+                      "isParameterPort" : false,
+                      "type" : "Material",
+                      "base" : {
+                        "id" : "6B22E7A6-FEFE-4924-8AAB-47691FA39DDE",
+                        "kind" : "Outlet",
+                        "name" : "Material",
+                        "published" : false,
+                        "portDescription" : "The configured material"
+                      },
+                      "isProxyPort" : false
+                    }
+                  }
+                ],
+                "userName" : "Pointer Look",
+                "id" : "138AD269-40B6-47CC-8B88-CA9AE0682662",
+                "materialPointSprite" : "None"
+              }
+            },
+            {
+              "type" : "graphics.fabric.CoreNodes\/MeshNode",
+              "value" : {
+                "id" : "9254415F-BBD7-4490-BE09-5480582E5518",
+                "nodeOffset" : [
+                  809,
+                  145
+                ],
+                "userName" : "Pointer",
+                "ports" : [
+                  {
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "isParameterPort" : true,
+                      "type" : "Bool",
+                      "base" : {
+                        "id" : "DDF19C02-A292-47E4-900A-8F9663720933",
+                        "name" : "Visible",
+                        "published" : false,
+                        "portDescription" : "When enabled, the object is rendered in the scene",
+                        "kind" : "Inlet",
+                        "parameter" : {
+                          "type" : "bool",
+                          "base" : {
+                            "label" : "Visible",
+                            "value" : true,
+                            "defaultValue" : true,
+                            "controlType" : "button",
+                            "id" : "DDF19C02-A292-47E4-900A-8F9663720933",
+                            "description" : "When enabled, the object is rendered in the scene"
+                          }
+                        }
+                      }
+                    },
+                    "name" : "inputVisible"
+                  },
+                  {
+                    "payload" : {
+                      "type" : "Int",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "parameter" : {
+                          "base" : {
+                            "defaultValue" : 0,
+                            "min" : -2147483648,
+                            "controlType" : "inputfield",
+                            "description" : "Draw order within the same render pass (lower = earlier)",
+                            "value" : 0,
+                            "id" : "F9F4837B-3D46-4DF5-9B9E-44CC9191E001",
+                            "label" : "Render Order",
+                            "max" : 2147483647
+                          },
+                          "type" : "int"
+                        },
+                        "portDescription" : "Draw order within the same render pass (lower = earlier)",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "id" : "F9F4837B-3D46-4DF5-9B9E-44CC9191E001",
+                        "name" : "Render Order"
+                      },
+                      "isParameterPort" : true
+                    },
+                    "name" : "inputRenderOrder"
+                  },
+                  {
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "published" : false,
+                        "parameter" : {
+                          "base" : {
+                            "max" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "id" : "A0575FEA-6FE8-430C-9750-4D3019B8ED52",
+                            "controlType" : "inputfield",
+                            "label" : "Position",
+                            "value" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "defaultValue" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "description" : "Position in 3D space (X, Y, Z) in world units"
+                          },
+                          "type" : "float3"
+                        },
+                        "name" : "Position",
+                        "kind" : "Inlet",
+                        "id" : "A0575FEA-6FE8-430C-9750-4D3019B8ED52",
+                        "portDescription" : "Position in 3D space (X, Y, Z) in world units"
+                      },
+                      "type" : "Vector 3"
+                    },
+                    "name" : "inputPosition"
+                  },
+                  {
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "ABC0BDA8-BDEF-4A7C-A3E8-174A4D314325",
+                        "name" : "Scale",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "parameter" : {
+                          "base" : {
+                            "value" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "label" : "Scale",
+                            "controlType" : "inputfield",
+                            "description" : "Scale factor along each axis (X, Y, Z)",
+                            "defaultValue" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "max" : [
+                              1,
+                              1,
+                              1
+                            ],
+                            "min" : [
+                              0,
+                              0,
+                              0
+                            ],
+                            "id" : "ABC0BDA8-BDEF-4A7C-A3E8-174A4D314325"
+                          },
+                          "type" : "float3"
+                        },
+                        "portDescription" : "Scale factor along each axis (X, Y, Z)"
+                      },
+                      "type" : "Vector 3",
+                      "isParameterPort" : true
+                    },
+                    "name" : "inputScale"
+                  },
+                  {
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "id" : "20E78816-B151-4D65-91AE-27F3F365E767",
+                        "name" : "Orientation",
+                        "portDescription" : "Orientation as quaternion (X, Y, Z, W)",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "parameter" : {
+                          "type" : "float4",
+                          "base" : {
+                            "min" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "value" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "label" : "Orientation",
+                            "max" : [
+                              1,
+                              1,
+                              1,
+                              1
+                            ],
+                            "id" : "20E78816-B151-4D65-91AE-27F3F365E767",
+                            "controlType" : "inputfield",
+                            "defaultValue" : [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "description" : "Orientation as quaternion (X, Y, Z, W)"
+                          }
+                        }
+                      },
+                      "type" : "Vector 4"
+                    },
+                    "name" : "inputOrientation"
+                  },
+                  {
+                    "payload" : {
+                      "base" : {
+                        "published" : false,
+                        "portDescription" : "Geometry mesh to render",
+                        "id" : "2436EFB2-F122-41C0-A340-106698CAA403",
+                        "name" : "Geometry",
+                        "kind" : "Inlet"
+                      },
+                      "isParameterPort" : false,
+                      "type" : "Geometry",
+                      "isProxyPort" : false
+                    },
+                    "name" : "inputGeometry"
+                  },
+                  {
+                    "payload" : {
+                      "isParameterPort" : false,
+                      "type" : "Material",
+                      "isProxyPort" : false,
+                      "base" : {
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "portDescription" : "Material to apply to the geometry",
+                        "id" : "9F1CC5D0-D638-4ECC-9034-ED01B3C8C5A2",
+                        "name" : "Material"
+                      }
+                    },
+                    "name" : "inputMaterial"
+                  },
+                  {
+                    "payload" : {
+                      "isParameterPort" : true,
+                      "base" : {
+                        "id" : "A91401F4-594D-48A5-9851-AC0E9A9F1144",
+                        "name" : "Enable Shadows",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "parameter" : {
+                          "type" : "bool",
+                          "base" : {
+                            "value" : true,
+                            "description" : "When enabled, the mesh casts and receives shadows",
+                            "defaultValue" : true,
+                            "controlType" : "button",
+                            "id" : "A91401F4-594D-48A5-9851-AC0E9A9F1144",
+                            "label" : "Enable Shadows"
+                          }
+                        },
+                        "portDescription" : "When enabled, the mesh casts and receives shadows"
+                      },
+                      "type" : "Bool",
+                      "isProxyPort" : false
+                    },
+                    "name" : "inputCastsShadow"
+                  },
+                  {
+                    "payload" : {
+                      "type" : "Bool",
+                      "isParameterPort" : true,
+                      "isProxyPort" : false,
+                      "base" : {
+                        "published" : false,
+                        "id" : "63113DB4-04ED-4C2C-95B3-FAE464A9A5E7",
+                        "parameter" : {
+                          "type" : "bool",
+                          "base" : {
+                            "id" : "63113DB4-04ED-4C2C-95B3-FAE464A9A5E7",
+                            "controlType" : "button",
+                            "value" : false,
+                            "label" : "Double Sided",
+                            "description" : "When enabled, renders both front and back faces",
+                            "defaultValue" : false
+                          }
+                        },
+                        "portDescription" : "When enabled, renders both front and back faces",
+                        "kind" : "Inlet",
+                        "name" : "Double Sided"
+                      }
+                    },
+                    "name" : "inputDoubleSided"
+                  },
+                  {
+                    "payload" : {
+                      "isProxyPort" : false,
+                      "base" : {
+                        "name" : "Culling Mode",
+                        "parameter" : {
+                          "type" : "string",
+                          "base" : {
+                            "value" : "Back",
+                            "defaultValue" : "Back",
+                            "id" : "05A2DD24-7BD7-441A-B364-1D085CBC6B60",
+                            "description" : "Which faces to cull during rendering",
+                            "label" : "Culling Mode",
+                            "options" : [
+                              "Back",
+                              "Front",
+                              "None"
+                            ],
+                            "controlType" : "dropdown"
+                          }
+                        },
+                        "id" : "05A2DD24-7BD7-441A-B364-1D085CBC6B60",
+                        "kind" : "Inlet",
+                        "published" : false,
+                        "portDescription" : "Which faces to cull during rendering"
+                      },
+                      "type" : "String",
+                      "isParameterPort" : true
+                    },
+                    "name" : "inputCullingMode"
+                  }
+                ]
+              }
+            }
+          ],
+          "connections" : [
+            {
+              "id" : "CE502EFC-3311-4F5E-9C57-5BA9EE1B32FF",
+              "outletPortID" : "829BA40B-856D-4181-9C19-7824DB087C95",
+              "active" : true,
+              "inletPortID" : "2436EFB2-F122-41C0-A340-106698CAA403"
+            },
+            {
+              "id" : "60D8A13C-5084-4C19-906E-8B400A0E893C",
+              "outletPortID" : "6B22E7A6-FEFE-4924-8AAB-47691FA39DDE",
+              "active" : true,
+              "inletPortID" : "9F1CC5D0-D638-4ECC-9034-ED01B3C8C5A2"
+            },
+            {
+              "id" : "C5062153-6DDE-4916-A4FD-5CAC5F90F405",
+              "outletPortID" : "C5697D24-0478-4C02-9742-45505EEBD31B",
+              "active" : true,
+              "inletPortID" : "02F2F104-3126-4EAA-B750-373816A0F261"
+            },
+            {
+              "id" : "8610A365-3AA0-48B8-B017-E36CFA19CA0E",
+              "outletPortID" : "D2BA43AF-A349-408B-AC29-701573B26568",
+              "active" : true,
+              "inletPortID" : "44225D95-004F-40A6-8D85-C790D8EA05FB"
+            },
+            {
+              "id" : "5C861F5C-BF71-4F57-A5D5-8F37732EC251",
+              "outletPortID" : "D2BA43AF-A349-408B-AC29-701573B26568",
+              "active" : true,
+              "inletPortID" : "A0575FEA-6FE8-430C-9750-4D3019B8ED52"
+            },
+            {
+              "id" : "FC5435CB-B32E-4F43-BC2D-4AA53FE54127",
+              "outletPortID" : "5FFFE831-119E-4B3F-AB12-DCF955BA70F7",
+              "active" : true,
+              "inletPortID" : "C094E69D-48BE-416F-9DF1-7DE5229442BB"
+            },
+            {
+              "id" : "994F41C4-EF39-47B2-99AD-088219E14EBB",
+              "outletPortID" : "2A2682A0-8F09-42C6-8B55-93C4370F2E5A",
+              "active" : true,
+              "inletPortID" : "3DE3D24D-35CF-47F0-8463-76780450CE90"
+            },
+            {
+              "id" : "30CB7BB2-933E-486B-AD6B-E7F60B1E25AC",
+              "outletPortID" : "4EACE747-322C-4D23-9DFE-11B3DB7F4A77",
+              "active" : true,
+              "inletPortID" : "20E78816-B151-4D65-91AE-27F3F365E767"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/SphereGeometryNode",
+      "value" : {
+        "id" : "BFC3D304-F27F-4C1B-A89C-97B7EF4A81FE",
+        "nodeOffset" : [
+          545,
+          200
+        ],
+        "ports" : [
+          {
+            "name" : "inputRadius",
+            "payload" : {
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "type" : "Float",
+              "base" : {
+                "parameter" : {
+                  "base" : {
+                    "description" : "Radius of the sphere in world units",
+                    "id" : "C00837C5-C765-413C-9E9E-35A29C3B2815",
+                    "value" : 0.08,
+                    "controlType" : "inputfield",
+                    "min" : 0,
+                    "defaultValue" : 1,
+                    "label" : "Radius",
+                    "max" : 1
+                  },
+                  "type" : "float"
+                },
+                "published" : false,
+                "portDescription" : "Radius of the sphere in world units",
+                "name" : "Radius",
+                "kind" : "Inlet",
+                "id" : "C00837C5-C765-413C-9E9E-35A29C3B2815"
+              }
+            }
+          },
+          {
+            "name" : "inputAngularResolution",
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Int",
+              "isProxyPort" : false,
+              "base" : {
+                "parameter" : {
+                  "base" : {
+                    "min" : -2147483648,
+                    "value" : 60,
+                    "description" : "Number of segments around the circumference",
+                    "controlType" : "inputfield",
+                    "defaultValue" : 60,
+                    "label" : "Angular Segments",
+                    "max" : 2147483647,
+                    "id" : "C0F0323E-98DE-4B68-93DD-92272F4A96CC"
+                  },
+                  "type" : "int"
+                },
+                "name" : "Angular Segments",
+                "published" : false,
+                "kind" : "Inlet",
+                "id" : "C0F0323E-98DE-4B68-93DD-92272F4A96CC",
+                "portDescription" : "Number of segments around the circumference"
+              }
+            }
+          },
+          {
+            "name" : "inputVerticalResolution",
+            "payload" : {
+              "type" : "Int",
+              "isParameterPort" : true,
+              "base" : {
+                "published" : false,
+                "portDescription" : "Number of segments from pole to pole",
+                "parameter" : {
+                  "base" : {
+                    "description" : "Number of segments from pole to pole",
+                    "value" : 30,
+                    "min" : -2147483648,
+                    "controlType" : "inputfield",
+                    "max" : 2147483647,
+                    "id" : "BB24581D-C9E4-4B4A-B569-EF9D35C96F10",
+                    "defaultValue" : 30,
+                    "label" : "Vertical Segments"
+                  },
+                  "type" : "int"
+                },
+                "name" : "Vertical Segments",
+                "id" : "BB24581D-C9E4-4B4A-B569-EF9D35C96F10",
+                "kind" : "Inlet"
+              },
+              "isProxyPort" : false
+            }
+          },
+          {
+            "name" : "inputPrimitiveType",
+            "payload" : {
+              "isParameterPort" : true,
+              "base" : {
+                "name" : "Primitive",
+                "published" : false,
+                "kind" : "Inlet",
+                "id" : "0591BD93-8472-44E5-9547-91B0C97923A0",
+                "portDescription" : "Rendering primitive type for the geometry mesh",
+                "parameter" : {
+                  "base" : {
+                    "controlType" : "dropdown",
+                    "defaultValue" : "Triangle",
+                    "label" : "Primitive",
+                    "description" : "Rendering primitive type for the geometry mesh",
+                    "id" : "0591BD93-8472-44E5-9547-91B0C97923A0",
+                    "value" : "Triangle",
+                    "options" : [
+                      "Point",
+                      "Line",
+                      "Line Strip",
+                      "Triangle",
+                      "Triangle Strip"
+                    ]
+                  },
+                  "type" : "string"
+                }
+              },
+              "isProxyPort" : false,
+              "type" : "String"
+            }
+          },
+          {
+            "name" : "outputGeometry",
+            "payload" : {
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "base" : {
+                "portDescription" : "The generated geometry mesh",
+                "id" : "716CCBE4-33D4-4C8E-8286-38DBB56FEB6F",
+                "kind" : "Outlet",
+                "published" : false,
+                "name" : "Geometry"
+              },
+              "type" : "Geometry"
+            }
+          }
+        ],
+        "userName" : "Ball Shape"
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/StandardMaterialNode",
+      "value" : {
+        "nodeOffset" : [
+          557,
+          730
+        ],
+        "materialPointSprite" : "None",
+        "ports" : [
+          {
+            "payload" : {
+              "base" : {
+                "id" : "36B8EA58-4F2A-43EB-9C48-5A913074A8E2",
+                "published" : false,
+                "portDescription" : "Base color\/albedo texture map",
+                "name" : "Diffuse Texture",
+                "kind" : "Inlet"
+              },
+              "isProxyPort" : false,
+              "isParameterPort" : false,
+              "type" : "Image"
+            },
+            "name" : "inputDiffuseTexture"
+          },
+          {
+            "payload" : {
+              "type" : "Image",
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "base" : {
+                "name" : "Normal Texture",
+                "portDescription" : "Normal map for surface detail",
+                "id" : "1C9866AE-7946-4BF3-8BD1-ECC74EAD678D",
+                "published" : false,
+                "kind" : "Inlet"
+              }
+            },
+            "name" : "inputNormalTexture"
+          },
+          {
+            "payload" : {
+              "type" : "Image",
+              "isProxyPort" : false,
+              "isParameterPort" : false,
+              "base" : {
+                "id" : "3458B7B7-692D-4308-841E-C91A54E8CD00",
+                "published" : false,
+                "name" : "Emissive Texture",
+                "kind" : "Inlet",
+                "portDescription" : "Emission\/glow texture map"
+              }
+            },
+            "name" : "inputEmissiveTexture"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "kind" : "Inlet",
+                "id" : "7537B36F-9A76-49A5-81C1-D4EE75DC21A4",
+                "portDescription" : "Specular intensity texture map",
+                "published" : false,
+                "name" : "Specular Texture"
+              },
+              "type" : "Image",
+              "isParameterPort" : false,
+              "isProxyPort" : false
+            },
+            "name" : "inputSpecularTexture"
+          },
+          {
+            "payload" : {
+              "type" : "Image",
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "base" : {
+                "portDescription" : "Surface roughness texture map",
+                "name" : "Roughness Texture",
+                "id" : "5E686B17-DAF6-4FDF-AFDB-DECBD0968040",
+                "kind" : "Inlet",
+                "published" : false
+              }
+            },
+            "name" : "inputRoughnessTexture"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Image",
+              "base" : {
+                "id" : "12B76A64-9D2E-4440-B81B-9C5DE53F10DE",
+                "name" : "Metallic Texture",
+                "kind" : "Inlet",
+                "published" : false,
+                "portDescription" : "Metallic property texture map"
+              }
+            },
+            "name" : "inputMetallicTexture"
+          },
+          {
+            "payload" : {
+              "type" : "Color",
+              "isProxyPort" : false,
+              "base" : {
+                "published" : false,
+                "parameter" : {
+                  "base" : {
+                    "defaultValue" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    "description" : "Base diffuse color of the material (RGBA)",
+                    "controlType" : "colorpicker",
+                    "value" : [
+                      1,
+                      0.45,
+                      0.1,
+                      1
+                    ],
+                    "min" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "label" : "Base Color",
+                    "max" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    "id" : "D61356E5-D95A-43BE-82A6-59F12CC5D03D"
+                  },
+                  "type" : "float4"
+                },
+                "portDescription" : "Base diffuse color of the material (RGBA)",
+                "kind" : "Inlet",
+                "id" : "D61356E5-D95A-43BE-82A6-59F12CC5D03D",
+                "name" : "Base Color"
+              },
+              "isParameterPort" : true
+            },
+            "name" : "inputBaseColor"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Color",
+              "isProxyPort" : false,
+              "base" : {
+                "id" : "413AD701-615C-422B-BBE8-03ED82C1538E",
+                "portDescription" : "Self-illumination color independent of lighting (RGBA)",
+                "parameter" : {
+                  "base" : {
+                    "max" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    "controlType" : "colorpicker",
+                    "defaultValue" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "label" : "Emissive Color",
+                    "min" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "id" : "413AD701-615C-422B-BBE8-03ED82C1538E",
+                    "description" : "Self-illumination color independent of lighting (RGBA)",
+                    "value" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "type" : "float4"
+                },
+                "kind" : "Inlet",
+                "published" : false,
+                "name" : "Emissive Color"
+              }
+            },
+            "name" : "inputEmissiveColor"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Float",
+              "base" : {
+                "portDescription" : "Intensity of specular highlights (0 = none, 1 = full)",
+                "name" : "Specular",
+                "id" : "2B01BAE8-9FB4-4E5C-A900-AFC2F66FE522",
+                "published" : false,
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "description" : "Intensity of specular highlights (0 = none, 1 = full)",
+                    "max" : 1,
+                    "id" : "2B01BAE8-9FB4-4E5C-A900-AFC2F66FE522",
+                    "min" : 0,
+                    "controlType" : "slider",
+                    "defaultValue" : 0.25,
+                    "value" : 0.25,
+                    "label" : "Specular"
+                  }
+                },
+                "kind" : "Inlet"
+              },
+              "isProxyPort" : false
+            },
+            "name" : "inputSpecular"
+          },
+          {
+            "payload" : {
+              "type" : "Float",
+              "base" : {
+                "kind" : "Inlet",
+                "portDescription" : "Surface roughness where 0 is smooth and 1 is fully rough",
+                "parameter" : {
+                  "base" : {
+                    "label" : "Roughness",
+                    "description" : "Surface roughness where 0 is smooth and 1 is fully rough",
+                    "id" : "F701A07B-9ADC-4D27-9166-4C1B91948F56",
+                    "min" : 0,
+                    "defaultValue" : 0.25,
+                    "controlType" : "slider",
+                    "value" : 0.4,
+                    "max" : 1
+                  },
+                  "type" : "float"
+                },
+                "id" : "F701A07B-9ADC-4D27-9166-4C1B91948F56",
+                "name" : "Roughness",
+                "published" : false
+              },
+              "isParameterPort" : true,
+              "isProxyPort" : false
+            },
+            "name" : "inputRoughness"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Float",
+              "isProxyPort" : false,
+              "base" : {
+                "name" : "Metallic",
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "description" : "Metallic property where 0 is dielectric and 1 is pure metal",
+                    "max" : 1,
+                    "label" : "Metallic",
+                    "defaultValue" : 0.75,
+                    "min" : 0,
+                    "id" : "DB978B17-F7AC-4D2C-B7D9-E0B33EECB423",
+                    "controlType" : "slider",
+                    "value" : 0
+                  }
+                },
+                "id" : "DB978B17-F7AC-4D2C-B7D9-E0B33EECB423",
+                "kind" : "Inlet",
+                "published" : false,
+                "portDescription" : "Metallic property where 0 is dielectric and 1 is pure metal"
+              }
+            },
+            "name" : "inputMetallic"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "base" : {
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "value" : 1,
+                    "controlType" : "slider",
+                    "id" : "85FAFBBA-9775-4F21-B475-4039BE95CF7F",
+                    "description" : "Ambient occlusion factor to darken crevices (0-1)",
+                    "max" : 1,
+                    "defaultValue" : 0.75,
+                    "label" : "Occlusion",
+                    "min" : 0
+                  }
+                },
+                "name" : "Occlusion",
+                "published" : false,
+                "portDescription" : "Ambient occlusion factor to darken crevices (0-1)",
+                "id" : "85FAFBBA-9775-4F21-B475-4039BE95CF7F",
+                "kind" : "Inlet"
+              },
+              "type" : "Float"
+            },
+            "name" : "inputOcclusion"
+          },
+          {
+            "payload" : {
+              "type" : "Float",
+              "isProxyPort" : false,
+              "base" : {
+                "kind" : "Inlet",
+                "published" : false,
+                "portDescription" : "Strength of environment map reflections (0-1)",
+                "name" : "Environment Intensity",
+                "id" : "2A85CD6B-BF2B-4B78-82C1-4769448140D9",
+                "parameter" : {
+                  "base" : {
+                    "value" : 1,
+                    "max" : 1,
+                    "defaultValue" : 1,
+                    "controlType" : "slider",
+                    "min" : 0,
+                    "description" : "Strength of environment map reflections (0-1)",
+                    "label" : "Environment Intensity",
+                    "id" : "2A85CD6B-BF2B-4B78-82C1-4769448140D9"
+                  },
+                  "type" : "float"
+                }
+              },
+              "isParameterPort" : true
+            },
+            "name" : "inputEnvironmentIntensity"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Float",
+              "isProxyPort" : false,
+              "base" : {
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "label" : "Gamma Correction",
+                    "controlType" : "slider",
+                    "defaultValue" : 1,
+                    "max" : 2.4,
+                    "value" : 1,
+                    "description" : "Gamma correction value for color space conversion",
+                    "id" : "FA6C8478-FA3E-4D34-A462-A1FE08304C51",
+                    "min" : 0
+                  }
+                },
+                "published" : false,
+                "kind" : "Inlet",
+                "id" : "FA6C8478-FA3E-4D34-A462-A1FE08304C51",
+                "name" : "Gamma Correction",
+                "portDescription" : "Gamma correction value for color space conversion"
+              }
+            },
+            "name" : "inputGammaCorrection"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "base" : {
+                "kind" : "Inlet",
+                "id" : "0CB2FE19-89C9-41BC-999F-018834836C44",
+                "portDescription" : "When enabled, the material responds to scene lighting",
+                "published" : false,
+                "name" : "Receives Lighting",
+                "parameter" : {
+                  "base" : {
+                    "id" : "0CB2FE19-89C9-41BC-999F-018834836C44",
+                    "label" : "Receives Lighting",
+                    "defaultValue" : true,
+                    "description" : "When enabled, the material responds to scene lighting",
+                    "value" : true,
+                    "controlType" : "button"
+                  },
+                  "type" : "bool"
+                }
+              },
+              "type" : "Bool"
+            },
+            "name" : "inputReceivesLighting"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "isParameterPort" : true,
+              "base" : {
+                "kind" : "Inlet",
+                "name" : "Write Depth",
+                "parameter" : {
+                  "base" : {
+                    "id" : "5155FA43-B728-4327-A27D-617610E780B4",
+                    "defaultValue" : true,
+                    "controlType" : "button",
+                    "description" : "When enabled, writes depth values to the depth buffer",
+                    "label" : "Write Depth",
+                    "value" : true
+                  },
+                  "type" : "bool"
+                },
+                "id" : "5155FA43-B728-4327-A27D-617610E780B4",
+                "published" : false,
+                "portDescription" : "When enabled, writes depth values to the depth buffer"
+              },
+              "type" : "Bool"
+            },
+            "name" : "inputWriteDepth"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "portDescription" : "When enabled, performs depth testing against existing geometry",
+                "kind" : "Inlet",
+                "parameter" : {
+                  "type" : "bool",
+                  "base" : {
+                    "id" : "A239D6CE-8FD4-4F39-A4C3-35EFDC817062",
+                    "label" : "Depth Test",
+                    "value" : true,
+                    "description" : "When enabled, performs depth testing against existing geometry",
+                    "defaultValue" : true,
+                    "controlType" : "button"
+                  }
+                },
+                "id" : "A239D6CE-8FD4-4F39-A4C3-35EFDC817062",
+                "name" : "Depth Test",
+                "published" : false
+              },
+              "isParameterPort" : true,
+              "type" : "Bool",
+              "isProxyPort" : false
+            },
+            "name" : "inputDepthTest"
+          },
+          {
+            "payload" : {
+              "type" : "String",
+              "isParameterPort" : true,
+              "base" : {
+                "id" : "8E59E47C-AC1D-4862-A92B-F26F43C11F77",
+                "name" : "Blending Mode",
+                "kind" : "Inlet",
+                "published" : false,
+                "portDescription" : "Blending mode for combining with background pixels",
+                "parameter" : {
+                  "type" : "string",
+                  "base" : {
+                    "defaultValue" : "Disabled",
+                    "options" : [
+                      "Disabled",
+                      "Alpha",
+                      "Additive",
+                      "Subtractive"
+                    ],
+                    "value" : "Disabled",
+                    "controlType" : "dropdown",
+                    "label" : "Blending Mode",
+                    "id" : "8E59E47C-AC1D-4862-A92B-F26F43C11F77",
+                    "description" : "Blending mode for combining with background pixels"
+                  }
+                }
+              },
+              "isProxyPort" : false
+            },
+            "name" : "inputBlending"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "parameter" : {
+                  "base" : {
+                    "controlType" : "dropdown",
+                    "options" : [
+                      "Automatic",
+                      "Opaque",
+                      "Cutoff",
+                      "Hashed"
+                    ],
+                    "description" : "How alpha shapes the shadow this material casts. Opaque casts everywhere it draws; Cutoff casts and draws only where alpha reaches the cutoff; Hashed casts with a chance equal to alpha, for soft, partial shadows. Automatic is Hashed with Alpha blending, Cutoff for disc and image points, and Opaque otherwise",
+                    "defaultValue" : "Automatic",
+                    "value" : "Automatic",
+                    "id" : "97A25798-A5D3-45B8-97C3-D066EBA76238",
+                    "label" : "Shadow Alpha"
+                  },
+                  "type" : "string"
+                },
+                "published" : false,
+                "portDescription" : "How alpha shapes the shadow this material casts. Opaque casts everywhere it draws; Cutoff casts and draws only where alpha reaches the cutoff; Hashed casts with a chance equal to alpha, for soft, partial shadows. Automatic is Hashed with Alpha blending, Cutoff for disc and image points, and Opaque otherwise",
+                "name" : "Shadow Alpha",
+                "kind" : "Inlet",
+                "id" : "97A25798-A5D3-45B8-97C3-D066EBA76238"
+              },
+              "type" : "String",
+              "isParameterPort" : true,
+              "isProxyPort" : false
+            },
+            "name" : "inputShadowAlpha"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "type" : "Float",
+              "base" : {
+                "name" : "Shadow Alpha Cutoff",
+                "kind" : "Inlet",
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "label" : "Shadow Alpha Cutoff",
+                    "min" : 0,
+                    "max" : 1,
+                    "controlType" : "slider",
+                    "value" : 0.5,
+                    "defaultValue" : 0.5,
+                    "description" : "With Cutoff, pixels whose alpha is below this neither draw nor cast a shadow",
+                    "id" : "E5CE0AD5-8452-4BFF-AE86-0E0A9C755998"
+                  }
+                },
+                "id" : "E5CE0AD5-8452-4BFF-AE86-0E0A9C755998",
+                "portDescription" : "With Cutoff, pixels whose alpha is below this neither draw nor cast a shadow",
+                "published" : false
+              },
+              "isParameterPort" : true
+            },
+            "name" : "inputShadowAlphaCutoff"
+          },
+          {
+            "payload" : {
+              "type" : "Material",
+              "isParameterPort" : false,
+              "base" : {
+                "name" : "Material",
+                "id" : "544AA6A0-2919-4EB3-8B8E-83C692D02F71",
+                "portDescription" : "The configured material",
+                "published" : false,
+                "kind" : "Outlet"
+              },
+              "isProxyPort" : false
+            },
+            "name" : "outputMaterial"
+          }
+        ],
+        "userName" : "Ball Look",
+        "id" : "337AAA5C-D2CD-4B7D-B130-2156100647FC"
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/MeshNode",
+      "value" : {
+        "id" : "C965E5D3-69F8-40F3-B36B-FF038F51FB76",
+        "nodeOffset" : [
+          809,
+          275
+        ],
+        "userName" : "Ball",
+        "ports" : [
+          {
+            "payload" : {
+              "base" : {
+                "id" : "674BCD79-4AC1-4FB3-A150-2B5819575B3E",
+                "name" : "Visible",
+                "published" : false,
+                "kind" : "Inlet",
+                "portDescription" : "When enabled, the object is rendered in the scene",
+                "parameter" : {
+                  "type" : "bool",
+                  "base" : {
+                    "label" : "Visible",
+                    "controlType" : "button",
+                    "description" : "When enabled, the object is rendered in the scene",
+                    "value" : true,
+                    "defaultValue" : true,
+                    "id" : "674BCD79-4AC1-4FB3-A150-2B5819575B3E"
+                  }
+                }
+              },
+              "type" : "Bool",
+              "isProxyPort" : false,
+              "isParameterPort" : true
+            },
+            "name" : "inputVisible"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "base" : {
+                "published" : false,
+                "portDescription" : "Draw order within the same render pass (lower = earlier)",
+                "id" : "E2DCFA64-E774-420A-A7E3-F3824DD3BAF5",
+                "name" : "Render Order",
+                "kind" : "Inlet",
+                "parameter" : {
+                  "type" : "int",
+                  "base" : {
+                    "defaultValue" : 0,
+                    "description" : "Draw order within the same render pass (lower = earlier)",
+                    "id" : "E2DCFA64-E774-420A-A7E3-F3824DD3BAF5",
+                    "controlType" : "inputfield",
+                    "min" : -2147483648,
+                    "value" : 0,
+                    "label" : "Render Order",
+                    "max" : 2147483647
+                  }
+                }
+              },
+              "isProxyPort" : false,
+              "type" : "Int"
+            },
+            "name" : "inputRenderOrder"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Vector 3",
+              "isProxyPort" : false,
+              "base" : {
+                "kind" : "Inlet",
+                "parameter" : {
+                  "base" : {
+                    "id" : "FAB99D5B-45E8-4F1D-B57C-91E9D88F44F2",
+                    "label" : "Position",
+                    "min" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "max" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "description" : "Position in 3D space (X, Y, Z) in world units",
+                    "value" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "controlType" : "inputfield",
+                    "defaultValue" : [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "type" : "float3"
+                },
+                "name" : "Position",
+                "id" : "FAB99D5B-45E8-4F1D-B57C-91E9D88F44F2",
+                "published" : false,
+                "portDescription" : "Position in 3D space (X, Y, Z) in world units"
+              }
+            },
+            "name" : "inputPosition"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "id" : "1A16D8A4-96C0-46B7-8EEB-75A0F77A2FAC",
+                "name" : "Scale",
+                "kind" : "Inlet",
+                "portDescription" : "Scale factor along each axis (X, Y, Z)",
+                "parameter" : {
+                  "base" : {
+                    "id" : "1A16D8A4-96C0-46B7-8EEB-75A0F77A2FAC",
+                    "max" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "description" : "Scale factor along each axis (X, Y, Z)",
+                    "label" : "Scale",
+                    "value" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "controlType" : "inputfield",
+                    "defaultValue" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "min" : [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "type" : "float3"
+                },
+                "published" : false
+              },
+              "isProxyPort" : false,
+              "type" : "Vector 3",
+              "isParameterPort" : true
+            },
+            "name" : "inputScale"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "isParameterPort" : true,
+              "base" : {
+                "id" : "0B5EA09A-E909-4532-9CEB-93AB7E67B7CB",
+                "published" : false,
+                "parameter" : {
+                  "base" : {
+                    "description" : "Orientation as quaternion (X, Y, Z, W)",
+                    "label" : "Orientation",
+                    "id" : "0B5EA09A-E909-4532-9CEB-93AB7E67B7CB",
+                    "defaultValue" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "controlType" : "inputfield",
+                    "min" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "max" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    "value" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "type" : "float4"
+                },
+                "name" : "Orientation",
+                "kind" : "Inlet",
+                "portDescription" : "Orientation as quaternion (X, Y, Z, W)"
+              },
+              "type" : "Vector 4"
+            },
+            "name" : "inputOrientation"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "type" : "Geometry",
+              "isParameterPort" : false,
+              "base" : {
+                "kind" : "Inlet",
+                "name" : "Geometry",
+                "published" : false,
+                "portDescription" : "Geometry mesh to render",
+                "id" : "D44678D0-DCBD-40A6-9092-E1C70A0578C3"
+              }
+            },
+            "name" : "inputGeometry"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "type" : "Material",
+              "base" : {
+                "name" : "Material",
+                "kind" : "Inlet",
+                "published" : false,
+                "portDescription" : "Material to apply to the geometry",
+                "id" : "211D29F3-19ED-4405-AB0E-5EB7F2511C97"
+              },
+              "isParameterPort" : false
+            },
+            "name" : "inputMaterial"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "portDescription" : "When enabled, the mesh casts and receives shadows",
+                "id" : "34B1F456-443B-43DD-9344-B3852C3FD31F",
+                "kind" : "Inlet",
+                "published" : false,
+                "name" : "Enable Shadows",
+                "parameter" : {
+                  "type" : "bool",
+                  "base" : {
+                    "description" : "When enabled, the mesh casts and receives shadows",
+                    "label" : "Enable Shadows",
+                    "defaultValue" : true,
+                    "controlType" : "button",
+                    "value" : true,
+                    "id" : "34B1F456-443B-43DD-9344-B3852C3FD31F"
+                  }
+                }
+              },
+              "type" : "Bool",
+              "isProxyPort" : false,
+              "isParameterPort" : true
+            },
+            "name" : "inputCastsShadow"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "portDescription" : "When enabled, renders both front and back faces",
+                "name" : "Double Sided",
+                "parameter" : {
+                  "type" : "bool",
+                  "base" : {
+                    "id" : "64C7EE7A-663A-441D-831E-F7629945992B",
+                    "description" : "When enabled, renders both front and back faces",
+                    "controlType" : "button",
+                    "label" : "Double Sided",
+                    "value" : false,
+                    "defaultValue" : false
+                  }
+                },
+                "id" : "64C7EE7A-663A-441D-831E-F7629945992B",
+                "kind" : "Inlet",
+                "published" : false
+              },
+              "isProxyPort" : false,
+              "isParameterPort" : true,
+              "type" : "Bool"
+            },
+            "name" : "inputDoubleSided"
+          },
+          {
+            "payload" : {
+              "type" : "String",
+              "isParameterPort" : true,
+              "base" : {
+                "parameter" : {
+                  "base" : {
+                    "description" : "Which faces to cull during rendering",
+                    "value" : "Back",
+                    "label" : "Culling Mode",
+                    "defaultValue" : "Back",
+                    "options" : [
+                      "Back",
+                      "Front",
+                      "None"
+                    ],
+                    "id" : "EE548956-C95D-4019-A354-F1A8BBD221BA",
+                    "controlType" : "dropdown"
+                  },
+                  "type" : "string"
+                },
+                "portDescription" : "Which faces to cull during rendering",
+                "id" : "EE548956-C95D-4019-A354-F1A8BBD221BA",
+                "kind" : "Inlet",
+                "name" : "Culling Mode",
+                "published" : false
+              },
+              "isProxyPort" : false
+            },
+            "name" : "inputCullingMode"
+          }
+        ]
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/DirectionalLightNode",
+      "value" : {
+        "id" : "BDA76D23-BC0E-43DC-ADAE-8FB4768DBC44",
+        "ports" : [
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "base" : {
+                "published" : false,
+                "id" : "61E0D51D-75F3-447E-AA9C-56CDA945B778",
+                "parameter" : {
+                  "base" : {
+                    "value" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "controlType" : "inputfield",
+                    "label" : "Look At",
+                    "id" : "61E0D51D-75F3-447E-AA9C-56CDA945B778",
+                    "description" : "Target position the light points toward",
+                    "defaultValue" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "min" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "max" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type" : "float3"
+                },
+                "name" : "Look At",
+                "portDescription" : "Target position the light points toward",
+                "kind" : "Inlet"
+              },
+              "type" : "Vector 3"
+            },
+            "name" : "inputLookAt"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "type" : "Vector 3",
+              "base" : {
+                "kind" : "Inlet",
+                "portDescription" : "RGB color of the light",
+                "published" : false,
+                "name" : "Color",
+                "parameter" : {
+                  "type" : "float3",
+                  "base" : {
+                    "controlType" : "inputfield",
+                    "max" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "id" : "64785360-15D7-4A2E-8117-5DB7F91C077B",
+                    "label" : "Color",
+                    "defaultValue" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "description" : "RGB color of the light",
+                    "min" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "value" : [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "id" : "64785360-15D7-4A2E-8117-5DB7F91C077B"
+              },
+              "isParameterPort" : true
+            },
+            "name" : "inputColor"
+          },
+          {
+            "payload" : {
+              "type" : "Float",
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "base" : {
+                "portDescription" : "Brightness multiplier for the light",
+                "published" : false,
+                "name" : "Intensity",
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "value" : 2.5,
+                    "max" : 10,
+                    "id" : "3755EB32-6542-482E-800E-DAFEBE7C1E80",
+                    "label" : "Intensity",
+                    "min" : 0,
+                    "description" : "Brightness multiplier for the light",
+                    "controlType" : "slider",
+                    "defaultValue" : 1
+                  }
+                },
+                "kind" : "Inlet",
+                "id" : "3755EB32-6542-482E-800E-DAFEBE7C1E80"
+              }
+            },
+            "name" : "inputIntensity"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "isParameterPort" : true,
+              "base" : {
+                "portDescription" : "Opacity of cast shadows (0 = invisible, 1 = fully dark)",
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "controlType" : "slider",
+                    "label" : "Shadow Strength",
+                    "description" : "Opacity of cast shadows (0 = invisible, 1 = fully dark)",
+                    "value" : 0.5,
+                    "id" : "E365055B-82D0-458E-B53D-E7D8EC8112E9",
+                    "defaultValue" : 0.5,
+                    "min" : 0,
+                    "max" : 1
+                  }
+                },
+                "id" : "E365055B-82D0-458E-B53D-E7D8EC8112E9",
+                "kind" : "Inlet",
+                "published" : false,
+                "name" : "Shadow Strength"
+              },
+              "type" : "Float"
+            },
+            "name" : "inputShadowStrength"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Float",
+              "isProxyPort" : false,
+              "base" : {
+                "portDescription" : "Blur radius for soft shadow edges",
+                "id" : "987DB11F-DC89-4858-9E81-00FC3C12588A",
+                "published" : false,
+                "name" : "Shadow Radius",
+                "parameter" : {
+                  "base" : {
+                    "max" : 16,
+                    "controlType" : "slider",
+                    "defaultValue" : 2,
+                    "label" : "Shadow Radius",
+                    "min" : 0,
+                    "value" : 2,
+                    "id" : "987DB11F-DC89-4858-9E81-00FC3C12588A",
+                    "description" : "Blur radius for soft shadow edges"
+                  },
+                  "type" : "float"
+                },
+                "kind" : "Inlet"
+              }
+            },
+            "name" : "inputShadowRadius"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Float",
+              "base" : {
+                "published" : false,
+                "id" : "95305577-7B39-4CEF-858D-F31315421718",
+                "kind" : "Inlet",
+                "portDescription" : "Offset to prevent shadow acne artifacts",
+                "parameter" : {
+                  "type" : "float",
+                  "base" : {
+                    "description" : "Offset to prevent shadow acne artifacts",
+                    "label" : "Shadow Bias",
+                    "controlType" : "slider",
+                    "max" : 1,
+                    "id" : "95305577-7B39-4CEF-858D-F31315421718",
+                    "value" : 0.005,
+                    "defaultValue" : 0.005,
+                    "min" : 0
+                  }
+                },
+                "name" : "Shadow Bias"
+              },
+              "isProxyPort" : false
+            },
+            "name" : "inputShadowBias"
+          },
+          {
+            "payload" : {
+              "isParameterPort" : true,
+              "type" : "Float",
+              "isProxyPort" : false,
+              "base" : {
+                "kind" : "Inlet",
+                "parameter" : {
+                  "base" : {
+                    "id" : "2D24E062-7198-442A-BB0A-1884F9ADD053",
+                    "min" : 0.1,
+                    "description" : "Width and height in world units the shadow map covers, around the light. Smaller is sharper; anything outside casts no shadow",
+                    "defaultValue" : 10,
+                    "value" : 10,
+                    "controlType" : "slider",
+                    "max" : 200,
+                    "label" : "Shadow Area"
+                  },
+                  "type" : "float"
+                },
+                "id" : "2D24E062-7198-442A-BB0A-1884F9ADD053",
+                "portDescription" : "Width and height in world units the shadow map covers, around the light. Smaller is sharper; anything outside casts no shadow",
+                "name" : "Shadow Area",
+                "published" : false
+              }
+            },
+            "name" : "inputShadowArea"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "kind" : "Inlet",
+                "parameter" : {
+                  "base" : {
+                    "controlType" : "button",
+                    "description" : "When enabled, the object is rendered in the scene",
+                    "value" : true,
+                    "id" : "779235B2-882D-4309-A0AA-BC143332B6AA",
+                    "defaultValue" : true,
+                    "label" : "Visible"
+                  },
+                  "type" : "bool"
+                },
+                "name" : "Visible",
+                "id" : "779235B2-882D-4309-A0AA-BC143332B6AA",
+                "published" : false,
+                "portDescription" : "When enabled, the object is rendered in the scene"
+              },
+              "isParameterPort" : true,
+              "isProxyPort" : false,
+              "type" : "Bool"
+            },
+            "name" : "inputVisible"
+          },
+          {
+            "payload" : {
+              "base" : {
+                "name" : "Render Order",
+                "published" : false,
+                "parameter" : {
+                  "base" : {
+                    "description" : "Draw order within the same render pass (lower = earlier)",
+                    "max" : 2147483647,
+                    "min" : -2147483648,
+                    "label" : "Render Order",
+                    "controlType" : "inputfield",
+                    "value" : 0,
+                    "id" : "D71CB0E4-94F5-4BBE-BC15-AEB7CB5D8F18",
+                    "defaultValue" : 0
+                  },
+                  "type" : "int"
+                },
+                "id" : "D71CB0E4-94F5-4BBE-BC15-AEB7CB5D8F18",
+                "kind" : "Inlet",
+                "portDescription" : "Draw order within the same render pass (lower = earlier)"
+              },
+              "isProxyPort" : false,
+              "type" : "Int",
+              "isParameterPort" : true
+            },
+            "name" : "inputRenderOrder"
+          },
+          {
+            "payload" : {
+              "isProxyPort" : false,
+              "isParameterPort" : true,
+              "base" : {
+                "id" : "FD85BD31-BABF-44BB-8C17-3F460F2C9E70",
+                "portDescription" : "Position in 3D space (X, Y, Z) in world units",
+                "published" : false,
+                "kind" : "Inlet",
+                "name" : "Position",
+                "parameter" : {
+                  "base" : {
+                    "description" : "Position in 3D space (X, Y, Z) in world units",
+                    "id" : "FD85BD31-BABF-44BB-8C17-3F460F2C9E70",
+                    "min" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "controlType" : "inputfield",
+                    "label" : "Position",
+                    "max" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "defaultValue" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "value" : [
+                      1,
+                      1.5,
+                      5
+                    ]
+                  },
+                  "type" : "float3"
+                }
+              },
+              "type" : "Vector 3"
+            },
+            "name" : "inputPosition"
+          },
+          {
+            "payload" : {
+              "type" : "Vector 3",
+              "isProxyPort" : false,
+              "base" : {
+                "id" : "6C5750BB-AA37-4D62-9AAB-12C246AFB0C0",
+                "name" : "Scale",
+                "kind" : "Inlet",
+                "published" : false,
+                "parameter" : {
+                  "type" : "float3",
+                  "base" : {
+                    "value" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "min" : [
+                      0,
+                      0,
+                      0
+                    ],
+                    "label" : "Scale",
+                    "description" : "Scale factor along each axis (X, Y, Z)",
+                    "max" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "defaultValue" : [
+                      1,
+                      1,
+                      1
+                    ],
+                    "controlType" : "inputfield",
+                    "id" : "6C5750BB-AA37-4D62-9AAB-12C246AFB0C0"
+                  }
+                },
+                "portDescription" : "Scale factor along each axis (X, Y, Z)"
+              },
+              "isParameterPort" : true
+            },
+            "name" : "inputScale"
+          },
+          {
+            "payload" : {
+              "type" : "Vector 4",
+              "isParameterPort" : true,
+              "base" : {
+                "id" : "6B303629-0D48-4A4D-9B76-5F2EA63FC356",
+                "published" : false,
+                "parameter" : {
+                  "base" : {
+                    "id" : "6B303629-0D48-4A4D-9B76-5F2EA63FC356",
+                    "value" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "controlType" : "inputfield",
+                    "defaultValue" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "label" : "Orientation",
+                    "min" : [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "description" : "Orientation as quaternion (X, Y, Z, W)",
+                    "max" : [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "type" : "float4"
+                },
+                "name" : "Orientation",
+                "portDescription" : "Orientation as quaternion (X, Y, Z, W)",
+                "kind" : "Inlet"
+              },
+              "isProxyPort" : false
+            },
+            "name" : "inputOrientation"
+          }
+        ],
+        "nodeOffset" : [
+          809,
+          630
+        ],
+        "userName" : "Light",
+        "lightShadowResolution" : 1024
+      }
+    }
+  ],
+  "connections" : [
+    {
+      "outletPortID" : "716CCBE4-33D4-4C8E-8286-38DBB56FEB6F",
+      "inletPortID" : "D44678D0-DCBD-40A6-9092-E1C70A0578C3",
+      "id" : "C384D223-C99A-4E18-9EF4-A1231CF0E40A",
+      "active" : true
+    },
+    {
+      "outletPortID" : "544AA6A0-2919-4EB3-8B8E-83C692D02F71",
+      "inletPortID" : "211D29F3-19ED-4405-AB0E-5EB7F2511C97",
+      "id" : "EB18A900-B96F-49E4-A77E-3C06412B757C",
+      "active" : true
+    },
+    {
+      "outletPortID" : "E054210A-1620-41F1-981F-B7CE00CE6D26",
+      "inletPortID" : "190D1B70-FF2F-4061-95D8-19AA83820A23",
+      "id" : "3BEEF25C-CF16-4918-9C44-178D6995C4C7",
+      "active" : true
+    },
+    {
+      "outletPortID" : "87DA8A60-19B2-4A76-A39A-3DF370567405",
+      "inletPortID" : "4C66336D-1BDB-4122-9572-1CE07A7E8C13",
+      "id" : "831787D4-3CC6-45FB-BB24-9E921987D1AE",
+      "active" : true
+    },
+    {
+      "outletPortID" : "87DA8A60-19B2-4A76-A39A-3DF370567405",
+      "inletPortID" : "FAB99D5B-45E8-4F1D-B57C-91E9D88F44F2",
+      "id" : "6E747E2F-FC43-4D77-8CBF-AD5DBB5B5749",
+      "active" : true
+    }
+  ],
+  "requiredPlugins" : [
+    {
+      "version" : "1.0.0",
+      "id" : "graphics.fabric.CoreNodes"
+    }
+  ],
+  "version" : {
+    "beta" : {
+
+    }
+  },
+  "id" : "EAB5D5C1-1EF1-413B-BCC2-89676DFD65DA",
+  "notes" : [
+    {
+      "rect" : [
+        [
+          -620,
+          0
+        ],
+        [
+          560,
+          300
+        ]
+      ],
+      "id" : "85341130-AE79-4793-A104-44027889A015",
+      "note" : "# A Crowd That Watches\n\nForty-five pointers, and every one is turned a *different* amount, because every one is looking from a different place.\n\nYou don't need forty-five aims. **Crowd** is an **Iterator**: it holds **one** pointer and draws it again and again, in a new spot each time.\n\n**Ball Spot** goes in through the published **What to Watch** port. It's the same for everyone.\n\nDouble-click **Crowd** to see inside. It's *Look at a Moving Object*, with one node added to choose the spot."
+    },
+    {
+      "rect" : [
+        [
+          944,
+          0
+        ],
+        [
+          460,
+          260
+        ]
+      ],
+      "id" : "29BF61F9-8EC3-4A0E-AA05-6FCFE375EE1C",
+      "note" : "### Try this\n\n1. Wire the **Cursor** in place of **Ball Spot**, the way *Eyes Follow the Mouse* does.\n2. Inside **Crowd**, set **Tip First**'s *X* to **90**. Now they all hide from it.\n3. Change the `0.45` in **Ball Spot** to **0**. The ball rolls right through the crowd.\n4. Inside, wire the aim into a **Box Geometry** that's long and flat: a wall of shutters."
+    }
+  ]
+}

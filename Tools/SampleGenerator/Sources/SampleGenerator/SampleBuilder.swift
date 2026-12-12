@@ -4,7 +4,7 @@ import Fabric
 import Satin
 
 /// Builds one sample graph with Fabric's procedural API, then writes it as a
-/// `.fabric` document. Every lesson in `CoreConcepts/` is written against this
+/// `.fabric` document. Every lesson in `SampleCatalog` is written against this
 /// small surface, so each one reads as a plain recipe: add nodes, set values,
 /// connect ports, publish controls, leave notes.
 ///
@@ -35,7 +35,7 @@ final class SampleBuilder
     static let leftNoteWidth: CGFloat = 560
     static let sideNoteWidth: CGFloat = 460
 
-    private struct GridSlot
+    private struct GridSlot: Hashable
     {
         let column: Int
         let row: Int
@@ -238,8 +238,14 @@ final class SampleBuilder
 
         var columnWidths: [Int: CGFloat] = [:]
         var rowHeights: [Int: CGFloat] = [:]
+        var occupiedSlots: [GridSlot: Node] = [:]
         for (node, slot) in placedNodes
         {
+            if let neighbour = occupiedSlots.updateValue(node, forKey: slot)
+            {
+                fatalError("\(node.debugDescription) and \(neighbour.debugDescription) are both at column \(slot.column), row \(slot.row).")
+            }
+
             columnWidths[slot.column] = max(columnWidths[slot.column] ?? 0, node.nodeSize.width)
             rowHeights[slot.row] = max(rowHeights[slot.row] ?? 0, node.nodeSize.height)
         }
