@@ -193,6 +193,8 @@ enum SampleAssets
     private static let assets = "../../../Assets"
 
     static let gyroscopeModel = "\(assets)/Models/Magical_gyroscope.usdz"
+    static let torusPointCloud = "\(assets)/Point Clouds/torus.ply"
+    static let knotSplats = "\(assets)/Gaussian Splats/knot.splat"
     /// The 360° photo every environment sample shares.
     static let studioEnvironment = "\(assets)/Environments/brown_photostudio_02_2k.hdr"
 }

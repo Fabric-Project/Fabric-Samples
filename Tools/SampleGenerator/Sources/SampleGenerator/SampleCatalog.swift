@@ -118,6 +118,8 @@ enum SampleCatalog
             Whirlpool.self,
             WordsIntoDust.self,
             PushAndPull.self,
+            LoadAPointCloud.self,
+            LoadGaussianSplats.self,
         ]),
         Folder(path: "Topics/14 - Machine Learning", lessons: [
             FaceTracking.self,
