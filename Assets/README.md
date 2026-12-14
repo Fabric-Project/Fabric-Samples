@@ -6,4 +6,4 @@ Files the samples load, by a path relative to the document. Fabric Editor ships 
 - `Environments/brown_photostudio_02_2k.hdr`: copied from Satin's example textures.
 - `Point Clouds/cluster fly S.ply` - via https://github.com/danybittel/splats/releases#release-splat CCBY40
 - `Point Clouds/torus.ply`, `torus.pcd`, `torus.xyz`: one generated ring of 4096 points with colors and normals, the same in each format; the `.pcd` is Z up. Made for these samples.
-- `Gaussian Splats/knot.splat`: a generated trefoil knot of 6000 splats. Made for these samples.
+- `Gaussian Splats/knot.splat`, `knot.sog`: one generated trefoil knot of 6000 splats, the same in each format. Made for these samples.

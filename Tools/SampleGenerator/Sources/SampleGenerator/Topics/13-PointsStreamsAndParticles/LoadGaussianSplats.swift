@@ -54,7 +54,7 @@ enum LoadGaussianSplats: SampleLesson
 
     A **Gaussian splat** is a soft, see-through blob. Each has its own size, direction, color and opacity. Pile up enough of them and you get a photo you can walk around in.
 
-    1. **Splat File** (*Gaussian Splat Loader*) reads `.ply`, `.splat` and `.spz` files, as **Points**.
+    1. **Splat File** (*Gaussian Splat Loader*) reads `.ply`, `.splat`, `.spz` and `.sog` files, as **Points**.
     2. **Furthest First** (*Points Sort*) works out the order to draw them in.
     3. **Splat Shapes** (*Splat Geometry*) gives every splat a small card facing you.
     4. **Splat Look** (*Gaussian Splat Material*) paints the soft blob on it.
@@ -71,7 +71,8 @@ enum LoadGaussianSplats: SampleLesson
 
     1. Unplug **Furthest First** from **Splat Shapes**. The far side now shows through the near side.
     2. Lower *Splat Scale* in **Splat Look** to see the separate blobs.
-    3. Choose your own capture in **Splat File**, then change the last number of **Step Back**.
+    3. Choose your own capture in **Splat File**, and turn on the loader's *Center & Fit* to bring it into view.
+    4. Choose `knot.sog` from the same folder: it's the same knot, in less than half the space.
 
     > **Moving splats** work too: load a `.trigsbin` or `.splat4d` file and wire a clock into the loader's *Time*.
     """

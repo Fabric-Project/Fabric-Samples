@@ -53,9 +53,9 @@ enum LoadAPointCloud: SampleLesson
 
     1. Change *Point Size* in **Dot Look**.
     2. Choose your own scan in **Point Cloud**. You can also drag one onto the canvas.
-    3. Is your scan lying on its side? Set **Which Way Is Up** to **Z Up**.
+    3. Is your scan out of view? Turn on the loader's *Center & Fit*. Lying on its side? Set **Which Way Is Up** to **Z Up**.
     4. Choose `torus.pcd` from the same folder: it's the same ring, saved Z up.
 
-    > **Huge file?** Set the loader's *Execution Policy* to **Asynchronous**. The picture keeps moving while it loads.
+    > **Huge file?** In the loader's Settings, set *Execution Policy* to **Asynchronous**. The picture keeps moving while it loads.
     """
 }
